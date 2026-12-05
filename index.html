@@ -21,11 +21,66 @@
         <link rel="stylesheet" href="css/shop.css">
         <link rel="stylesheet" href="css/offers.css">
         <link rel="stylesheet" href="css/updates.css">
+        <link rel="stylesheet" href="css/start.css">
         <link rel="stylesheet" href="css/responsive.css">
         <link rel="stylesheet" href="css/admin.css">
         <link rel="stylesheet" href="css/effects.css">
         <script src="js/effects/touch.js"></script>
     </head>
+        <div id="startMenu" class="start" role="dialog" aria-modal="true" aria-label="Главное меню" inert>
+            <div class="start-pano" aria-hidden="true">
+                <div class="pano-sky"></div>
+                <div class="pano-stars"></div>
+                <div class="pano-glow"></div>
+                <div class="pano-mountains back"></div>
+                <div class="pano-mountains front"></div>
+                <div class="pano-world">
+                    <div class="pano-cube c1"><i class="f top"></i><i class="f front"></i><i class="f right"></i></div>
+                    <div class="pano-cube c2"><i class="f top"></i><i class="f front"></i><i class="f right"></i></div>
+                    <div class="pano-cube c3"><i class="f top"></i><i class="f front"></i><i class="f right"></i></div>
+                    <div class="pano-cube c4"><i class="f top"></i><i class="f front"></i><i class="f right"></i></div>
+                    <div class="pano-cube c5"><i class="f top"></i><i class="f front"></i><i class="f right"></i></div>
+                </div>
+                <div class="pano-items">
+                    <img class="pano-item i1" src="assets/img/items/dia.png" alt="" draggable="false" />
+                    <img class="pano-item i2" src="assets/img/items/em.png" alt="" draggable="false" />
+                    <img class="pano-item i3" src="assets/img/items/apple.png" alt="" draggable="false" />
+                    <img class="pano-item i4" src="assets/img/items/gold.png" alt="" draggable="false" />
+                    <img class="pano-item i5" src="assets/img/items/red.png" alt="" draggable="false" />
+                    <img class="pano-item i6" src="assets/img/items/dsword.png" alt="" draggable="false" />
+                    <img class="pano-item i7" src="assets/img/items/dpick.png" alt="" draggable="false" />
+                    <img class="pano-item i8" src="assets/img/items/coal.png" alt="" draggable="false" />
+                </div>
+                <div class="pano-ground"></div>
+                <div class="pano-fog"></div>
+                <div class="pano-vignette"></div>
+            </div>
+            <div class="start-inner">
+                <div class="start-brand">
+                    <h1 class="start-title">Mc<span>Upgrade</span></h1>
+                    <p class="start-sub">Выбери режим</p>
+                </div>
+                <div class="start-modes">
+                    <button class="mode-card creative" type="button" data-mode="creative" aria-pressed="false">
+                        <span class="mode-ic"><img src="assets/img/items/em.png" alt="" /></span>
+                        <span class="mode-copy">
+                            <b>Творческий</b>
+                            <small>Читы доступны</small>
+                        </span>
+                        <span class="mode-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="mode-card hardcore" type="button" data-mode="hardcore" aria-pressed="false">
+                        <span class="mode-ic"><img src="assets/img/items/dsword.png" alt="" /></span>
+                        <span class="mode-copy">
+                            <b>Хардкор</b>
+                            <small>Без читов</small>
+                        </span>
+                        <span class="mode-check" aria-hidden="true">✓</span>
+                    </button>
+                </div>
+                <button class="btn start-continue" id="startContinue" type="button" hidden></button>
+            </div>
+        </div>
         <div class="wrap">
             <div class="gui" id="gui">
                 <div class="hdr">
@@ -212,6 +267,10 @@
         <div class="mnu-sc" id="mnusc">
             <div class="mnu">
                 <div class="mnu-h"><h2>Меню</h2></div>
+                <div class="mnu-mode">
+                    <span>Режим: <b id="mnuModeTxt">—</b></span>
+                    <button class="mnu-mode-switch" id="mnuModeSwitch" type="button">Сменить</button>
+                </div>
                 <button class="tab on" id="t1">Фортуна</button>
                 <button class="tab" id="t4">Магазин</button>
                 <button class="tab" id="t10">Акции</button>
@@ -222,7 +281,7 @@
                 <div class="mnu-line"></div>
                 <button class="tab" id="t5">Обновление</button>
                 <div class="mnu-line" id="mnuadmline" hidden></div>
-                <button class="tab" id="t9" hidden>Админ<img class="uic" data-item="bedrock" alt="" aria-hidden="true" /></button>
+                <button class="tab" id="t9" hidden>Читы<img class="uic" data-item="bedrock" alt="" aria-hidden="true" /></button>
                 <button class="btn sm" id="mcx">Закрыть</button>
             </div>
         </div>
@@ -270,25 +329,58 @@
         <div class="adm" id="adm">
             <div class="gui adm-card">
                 <div class="adm-head">
-                    <h2>Админ-панель</h2>
+                    <h2>Читы</h2>
                     <button class="adm-x" id="admClose" type="button" aria-label="Закрыть">×</button>
                 </div>
-                <div id="admLogin">
-                    <p class="hint">Вход только для владельца.</p>
-                    <div class="row">
-                        <input id="admPw" class="grow" type="password" autocomplete="current-password" placeholder="Пароль" />
-                        <button class="btn sm" id="admEnter" type="button">Войти</button>
+                <div id="admBody">
+                    <p class="adm-status">Монеты: <b id="admCoins">0</b> · Инвентарь: <b id="admSlots">0 / 27</b> · Сундук: <b id="admChest">0 / 10</b></p>
+                    <div class="adm-two">
+                        <section class="sec">
+                            <h3>Монеты</h3>
+                            <div class="row">
+                                <input id="admCoinAmount" type="number" min="1" step="1" value="1000" aria-label="Сколько монет начислить" />
+                                <button class="btn sm" id="admCoinAdd" type="button">Начислить</button>
+                            </div>
+                            <div class="adm-actions">
+                                <button class="btn sm" id="admCoinZero" type="button">Обнулить</button>
+                                <button class="btn sm" id="admCoinInf" type="button" aria-pressed="false">∞ монеты</button>
+                            </div>
+                        </section>
+                        <section class="sec">
+                            <h3>Предметы</h3>
+                            <div class="row">
+                                <select id="admItemPick" aria-label="Предмет"></select>
+                                <input id="admItemCount" type="number" min="1" step="1" value="64" aria-label="Количество" />
+                            </div>
+                            <div class="adm-actions">
+                                <button class="btn sm" id="admItemGive" type="button">Выдать</button>
+                                <button class="btn sm" id="admItemFill" type="button">Заполнить</button>
+                                <button class="btn sm" id="admItemAll" type="button">Все по 1</button>
+                            </div>
+                        </section>
                     </div>
-                    <p class="adm-msg" id="admMsg"></p>
+                    <section class="sec">
+                        <h3>Прогресс</h3>
+                        <div class="adm-actions">
+                            <button class="btn sm" id="admChestSlots" type="button">+10 слотов сундука</button>
+                            <button class="btn sm" id="admAuto" type="button" aria-pressed="false">Автокликер</button>
+                            <button class="btn sm" id="admLuck" type="button">Удача</button>
+                            <button class="btn sm" id="admClearInv" type="button">Очистить инвентарь</button>
+                            <button class="btn sm" id="admClearChest" type="button">Очистить сундук</button>
+                            <button class="btn sm" id="admReset" type="button">Сбросить прогресс</button>
+                        </div>
+                        <p class="adm-msg" id="admMsg"></p>
+                    </section>
                 </div>
-                <div id="admBody" hidden inert></div>
             </div>
         </div>
         <div id="appUpdBar" class="app-upd" hidden>
-            <span>Доступно обновление - <b id="appUpdV"></b></span>
+            <span class="app-upd-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17.5v1A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-1" /></svg>
+            </span>
+            <span class="app-upd-txt">Доступно обновление <b id="appUpdV"></b></span>
             <button class="btn sm" type="button" id="appUpdBtn">Обновить!</button>
         </div>
-        <script src="js/admin-vault.js"></script>
         <script src="js/core/utils.js"></script>
         <script src="js/data/items.js"></script>
         <script src="js/core/state.js"></script>
@@ -308,6 +400,7 @@
         <script src="js/core/version-check.js"></script>
         <script src="js/ui/menu.js"></script>
         <script src="js/ui/icons.js"></script>
+        <script src="js/ui/start.js"></script>
         <script src="js/admin/admin.js"></script>
         <script src="js/main.js"></script>
         <script src="js/effects/tap.js"></script>

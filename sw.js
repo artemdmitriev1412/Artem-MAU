@@ -1,5 +1,5 @@
 // Service Worker: офлайн-оболочка приложения.
-const VERSION = "2026.11.18";
+const VERSION = "2026.12.04";
 const SHELL_CACHE = `mcw-shell-${VERSION}`;
 const RUNTIME_CACHE = `mcw-runtime-${VERSION}`;
 const NETWORK_TIMEOUT = 4000;
@@ -11,6 +11,7 @@ const SHELL = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
+  "./minecraft.ttf",
   "./css/core.css",
   "./css/wheel.css",
   "./css/clicker.css",
@@ -22,11 +23,11 @@ const SHELL = [
   "./css/shop.css",
   "./css/offers.css",
   "./css/updates.css",
+  "./css/start.css",
   "./css/responsive.css",
   "./css/admin.css",
   "./css/effects.css",
   "./js/effects/touch.js",
-  "./js/admin-vault.js",
   "./js/core/utils.js",
   "./js/data/items.js",
   "./js/core/state.js",
@@ -46,6 +47,7 @@ const SHELL = [
   "./js/core/version-check.js",
   "./js/ui/menu.js",
   "./js/ui/icons.js",
+  "./js/ui/start.js",
   "./js/admin/admin.js",
   "./js/main.js",
   "./js/effects/tap.js",
