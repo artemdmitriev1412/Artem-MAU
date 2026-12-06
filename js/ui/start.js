@@ -1,6 +1,7 @@
 /* Главное меню: панорама, выбор режима и доступ к читам. */
 
 const MODE_KEY = "mcw_mode";
+const MODE_NAMES = { creative: "Творческий", hardcore: "Хардкор" };
 let GAME_MODE = "";
 
 function readGameMode() {
@@ -11,10 +12,18 @@ function readGameMode() {
         return "";
     }
 }
+function modeName(m) {
+    return MODE_NAMES[m] || "";
+}
+function setModeBadge(m) {
+    const t = $("mnuModeTxt");
+    if (t) t.textContent = modeName(m) || "не выбран";
+}
 function applyGameMode(m) {
     GAME_MODE = m === "creative" || m === "hardcore" ? m : "";
     document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
     document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
+    setModeBadge(GAME_MODE);
     if (GAME_MODE === "hardcore") {
         const adm = $("adm");
         if (adm) adm.classList.remove("on");
@@ -46,6 +55,7 @@ function startMenuOpen() {
     const wrap = document.querySelector(".wrap");
     if (wrap) wrap.inert = true;
     if (typeof hideAppUpdate === "function") hideAppUpdate();
+    setModeBadge(saved || GAME_MODE);
 }
 function startMenuClose(m) {
     const el = $("startMenu");
@@ -98,4 +108,5 @@ GAME_MODE = readGameMode();
 document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
 document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
 initStartMenu();
+setModeBadge(GAME_MODE);
 if (typeof CATALOG_ONLY === "undefined" || !CATALOG_ONLY) startMenuOpen();
