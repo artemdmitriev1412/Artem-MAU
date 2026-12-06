@@ -42,14 +42,18 @@
                     <div class="pano-cube c5"><i class="f top"></i><i class="f front"></i><i class="f right"></i></div>
                 </div>
                 <div class="pano-items">
-                    <img class="pano-item i1" src="assets/img/items/dia.png" alt="" draggable="false" />
-                    <img class="pano-item i2" src="assets/img/items/em.png" alt="" draggable="false" />
-                    <img class="pano-item i3" src="assets/img/items/apple.png" alt="" draggable="false" />
-                    <img class="pano-item i4" src="assets/img/items/gold.png" alt="" draggable="false" />
-                    <img class="pano-item i5" src="assets/img/items/red.png" alt="" draggable="false" />
-                    <img class="pano-item i6" src="assets/img/items/dsword.png" alt="" draggable="false" />
-                    <img class="pano-item i7" src="assets/img/items/dpick.png" alt="" draggable="false" />
-                    <img class="pano-item i8" src="assets/img/items/coal.png" alt="" draggable="false" />
+                    <div class="pano-rail left">
+                        <img class="pano-item i1" src="assets/img/items/dia.png" alt="" draggable="false" />
+                        <img class="pano-item i3" src="assets/img/items/apple.png" alt="" draggable="false" />
+                        <img class="pano-item i5" src="assets/img/items/red.png" alt="" draggable="false" />
+                        <img class="pano-item i7" src="assets/img/items/dpick.png" alt="" draggable="false" />
+                    </div>
+                    <div class="pano-rail right">
+                        <img class="pano-item i2" src="assets/img/items/em.png" alt="" draggable="false" />
+                        <img class="pano-item i4" src="assets/img/items/gold.png" alt="" draggable="false" />
+                        <img class="pano-item i6" src="assets/img/items/dsword.png" alt="" draggable="false" />
+                        <img class="pano-item i8" src="assets/img/items/coal.png" alt="" draggable="false" />
+                    </div>
                 </div>
                 <div class="pano-ground"></div>
                 <div class="pano-fog"></div>
@@ -58,7 +62,6 @@
             <div class="start-inner">
                 <div class="start-brand">
                     <h1 class="start-title">Mc<span>Upgrade</span></h1>
-                    <p class="start-sub">Выбери режим</p>
                 </div>
                 <div class="start-modes">
                     <button class="mode-card creative" type="button" data-mode="creative" aria-pressed="false">
@@ -267,10 +270,6 @@
         <div class="mnu-sc" id="mnusc">
             <div class="mnu">
                 <div class="mnu-h"><h2>Меню</h2></div>
-                <div class="mnu-mode">
-                    <span>Режим: <b id="mnuModeTxt">—</b></span>
-                    <button class="mnu-mode-switch" id="mnuModeSwitch" type="button">Сменить</button>
-                </div>
                 <button class="tab on" id="t1">Фортуна</button>
                 <button class="tab" id="t4">Магазин</button>
                 <button class="tab" id="t10">Акции</button>
@@ -282,6 +281,8 @@
                 <button class="tab" id="t5">Обновление</button>
                 <div class="mnu-line" id="mnuadmline" hidden></div>
                 <button class="tab" id="t9" hidden>Читы<img class="uic" data-item="bedrock" alt="" aria-hidden="true" /></button>
+                <div class="mnu-line"></div>
+                <button class="tab" id="mnuModeSwitch">Сменить режим</button>
                 <button class="btn sm" id="mcx">Закрыть</button>
             </div>
         </div>

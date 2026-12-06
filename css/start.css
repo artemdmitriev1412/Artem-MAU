@@ -78,8 +78,8 @@
     background-size: 100% 100%;
 }
 .pano-mountains.back {
-    bottom: 27%;
-    height: 32%;
+    bottom: 24%;
+    height: 50%;
     background: linear-gradient(180deg, #174434 0%, #0a1c14 100%);
     clip-path: polygon(
         0 82%,
@@ -104,8 +104,8 @@
     animation: driftBack 48s ease-in-out infinite alternate;
 }
 .pano-mountains.front {
-    bottom: 22%;
-    height: 27%;
+    bottom: 17%;
+    height: 42%;
     background: linear-gradient(180deg, #123226 0%, #06120d 100%);
     clip-path: polygon(
         0 78%,
@@ -140,7 +140,7 @@
     height: var(--s, 90px);
     transform-style: preserve-3d;
     transform: rotateX(-18deg) rotateY(-32deg);
-    opacity: 0.92;
+    opacity: 0.72;
     filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.55));
 }
 .pano-cube .f {
@@ -164,107 +164,103 @@
     filter: brightness(0.62);
 }
 .pano-cube.c1 {
-    left: 6%;
-    top: 38%;
-    --s: 120px;
+    left: 18%;
+    top: 44%;
+    --s: 100px;
     --tex: url("../assets/img/items/dblock.png");
     animation: floatCube 11s ease-in-out infinite;
 }
 .pano-cube.c2 {
-    left: 78%;
-    top: 30%;
-    --s: 86px;
+    right: 18%;
+    top: 38%;
+    --s: 78px;
     --tex: url("../assets/img/items/eblock.png");
     animation: floatCube 9s ease-in-out -2.5s infinite;
 }
 .pano-cube.c3 {
-    left: 42%;
-    top: 60%;
-    --s: 62px;
+    left: 46%;
+    top: 66%;
+    --s: 54px;
     --tex: url("../assets/img/items/gblock.png");
     animation: floatCube 13s ease-in-out -5s infinite;
 }
 .pano-cube.c4 {
-    left: 90%;
-    top: 64%;
-    --s: 46px;
+    right: 32%;
+    top: 78%;
+    --s: 40px;
     --tex: url("../assets/img/items/tnt.png");
     animation: floatCube 8s ease-in-out -1s infinite;
 }
 .pano-cube.c5 {
-    left: 22%;
-    top: 18%;
-    --s: 40px;
+    left: 32%;
+    top: 16%;
+    --s: 36px;
     --tex: url("../assets/img/items/coalblock.png");
     animation: floatCube 10s ease-in-out -4s infinite;
 }
-.pano-item {
+.pano-items {
     position: absolute;
-    width: var(--s, 44px);
-    height: var(--s, 44px);
+    inset: 0;
+    pointer-events: none;
+}
+.pano-rail {
+    position: absolute;
+    top: 8%;
+    bottom: 30%;
+    width: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.pano-rail.left {
+    left: 7%;
+}
+.pano-rail.right {
+    right: 7%;
+}
+.pano-item {
+    flex: none;
+    width: var(--s, 56px);
+    height: var(--s, 56px);
     object-fit: contain;
     image-rendering: pixelated;
-    opacity: 0.88;
-    filter: drop-shadow(0 15px 18px rgba(0, 0, 0, 0.55));
-    animation: floatItem 9s ease-in-out infinite;
-    pointer-events: none;
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(174, 255, 214, 0.34)) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.7));
+    animation: floatItem 7.5s ease-in-out infinite;
     user-select: none;
-    transform: rotate(var(--rot, 0deg));
 }
 .pano-item.i1 {
-    left: 8%;
-    top: 24%;
-    --s: 54px;
-    --rot: -12deg;
+    --s: 58px;
     animation-delay: -1.2s;
 }
 .pano-item.i2 {
-    right: 9%;
-    top: 18%;
-    --s: 48px;
-    --rot: 10deg;
+    --s: 54px;
     animation-delay: -3.6s;
 }
 .pano-item.i3 {
-    left: 5%;
-    top: 58%;
-    --s: 44px;
-    --rot: -8deg;
+    --s: 50px;
     animation-delay: -5.1s;
 }
 .pano-item.i4 {
-    right: 6%;
-    top: 56%;
-    --s: 42px;
-    --rot: 14deg;
+    --s: 48px;
     animation-delay: -2.4s;
 }
 .pano-item.i5 {
-    left: 26%;
-    top: 9%;
-    --s: 36px;
-    --rot: 6deg;
+    --s: 54px;
     animation-delay: -6.3s;
 }
 .pano-item.i6 {
-    right: 24%;
-    top: 70%;
-    --s: 50px;
-    --rot: -16deg;
+    --s: 62px;
     animation-delay: -4.5s;
 }
 .pano-item.i7 {
-    left: 12%;
-    top: 74%;
-    --s: 46px;
-    --rot: 8deg;
+    --s: 58px;
     animation-delay: -7.2s;
 }
 .pano-item.i8 {
-    right: 29%;
-    top: 7%;
-    --s: 32px;
-    --rot: -6deg;
+    --s: 46px;
     animation-delay: -2s;
 }
 .pano-ground {
@@ -319,7 +315,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    gap: 32px;
     width: min(760px, 100%);
     padding: 24px 0;
     text-align: center;
@@ -328,11 +324,11 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
 }
 .start-title {
     flex: none;
     margin: 0;
+    white-space: nowrap;
     font-family: "Minecraft Rus", "Arial Black", sans-serif;
     font-size: clamp(46px, 9vw, 88px);
     font-weight: 400;
@@ -347,11 +343,6 @@
 }
 .start-title span {
     color: #59eda0;
-}
-.start-sub {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
 }
 .start-modes {
     display: grid;
@@ -550,10 +541,10 @@
 @keyframes floatItem {
     0%,
     100% {
-        transform: translateY(0) rotate(var(--rot, 0deg));
+        transform: translateY(0);
     }
     50% {
-        transform: translateY(-14px) rotate(var(--rot, 0deg));
+        transform: translateY(-12px);
     }
 }
 
@@ -567,24 +558,51 @@
     }
 }
 
+@media (max-width: 1000px) and (min-width: 641px) {
+    .start-inner {
+        width: min(100%, 600px);
+    }
+    .pano-rail {
+        width: 74px;
+    }
+    .pano-rail.left {
+        left: 5%;
+    }
+    .pano-rail.right {
+        right: 5%;
+    }
+    .pano-item {
+        width: 46px;
+        height: 46px;
+    }
+}
+@media (max-width: 760px) and (min-width: 641px) {
+    .start-inner {
+        width: min(100%, 520px);
+    }
+}
 @media (max-width: 640px) {
     .start {
         align-items: flex-start;
         padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
     }
     .start-inner {
-        gap: 18px;
+        gap: 24px;
+        width: min(100%, 560px, calc(100vw - 80px));
         padding: 18px 0 24px;
     }
     .start-title {
-        font-size: clamp(40px, 13vw, 64px);
+        font-size: clamp(30px, 10vw, 48px);
     }
     .start-modes {
         grid-template-columns: 1fr;
         max-width: 420px;
     }
     .mode-card {
-        padding: 14px;
+        padding: 14px 12px;
+    }
+    .mode-copy {
+        padding-right: 12px;
     }
     .mode-ic {
         width: 44px;
@@ -598,30 +616,20 @@
     .pano-cube.c5 {
         display: none;
     }
-    .pano-item.i5,
-    .pano-item.i6,
-    .pano-item.i7,
-    .pano-item.i8 {
-        display: none;
+    .pano-rail {
+        top: 9%;
+        bottom: 30%;
+        width: 42px;
     }
-    .pano-item.i1 {
-        left: 4%;
-        top: 18%;
-        --s: 38px;
+    .pano-rail.left {
+        left: 6%;
     }
-    .pano-item.i2 {
-        right: 4%;
-        top: 14%;
-        --s: 34px;
+    .pano-rail.right {
+        right: 6%;
     }
-    .pano-item.i3 {
-        left: 3%;
-        top: 62%;
-        --s: 32px;
-    }
-    .pano-item.i4 {
-        right: 3%;
-        top: 58%;
-        --s: 30px;
+    .pano-item {
+        width: 28px;
+        height: 28px;
     }
 }
+

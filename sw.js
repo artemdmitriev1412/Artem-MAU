@@ -1,7 +1,8 @@
 // Service Worker: офлайн-оболочка приложения.
 const VERSION = "2026.12.04";
-const SHELL_CACHE = `mcw-shell-${VERSION}`;
-const RUNTIME_CACHE = `mcw-runtime-${VERSION}`;
+const REVISION = "2";
+const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
+const RUNTIME_CACHE = `mcw-runtime-${VERSION}-${REVISION}`;
 const NETWORK_TIMEOUT = 4000;
 
 // Всё, что нужно для запуска игры без сети.
