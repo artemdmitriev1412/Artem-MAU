@@ -583,34 +583,36 @@
 }
 @media (max-width: 640px) {
     .start {
-        align-items: flex-start;
+        align-items: center;
         padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
     }
     .start-inner {
-        gap: 24px;
-        width: min(100%, 560px, calc(100vw - 80px));
-        padding: 18px 0 24px;
+        gap: 28px;
+        width: min(100%, 560px, calc(100vw - 60px));
+        padding: 24px 0;
     }
     .start-title {
-        font-size: clamp(30px, 10vw, 48px);
+        font-size: clamp(34px, 11.5vw, 56px);
     }
     .start-modes {
         grid-template-columns: 1fr;
+        gap: 12px;
         max-width: 420px;
     }
     .mode-card {
-        padding: 14px 12px;
+        gap: 14px;
+        padding: 16px 14px;
     }
     .mode-copy {
         padding-right: 12px;
     }
     .mode-ic {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
     }
     .mode-ic img {
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
     }
     .pano-cube.c4,
     .pano-cube.c5 {
@@ -622,14 +624,23 @@
         width: 42px;
     }
     .pano-rail.left {
-        left: 6%;
+        left: 5%;
     }
     .pano-rail.right {
-        right: 6%;
+        right: 5%;
     }
     .pano-item {
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
+    }
+}
+@media (max-width: 640px) and (max-height: 640px) {
+    .start {
+        align-items: flex-start;
+    }
+    .start-inner {
+        gap: 20px;
+        padding: 18px 0;
     }
 }
 
