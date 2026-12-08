@@ -1,20 +1,30 @@
 /* Монеты, кошелёк и магазин. */
 
 /* ===== Монеты: валюта магазина ===== */
-const money = (n) => Math.floor(n).toLocaleString("ru-RU");
+const money = (n) => {
+    const v = Math.round((Number(n) || 0) * 10) / 10;
+    return v.toLocaleString("ru-RU", { maximumFractionDigits: 1 });
+};
 const plural = (n, a, b, c) => {
     const k = Math.abs(n) % 100,
         d = k % 10;
     return d === 1 && k !== 11 ? a : d >= 2 && d <= 4 && (k < 10 || k >= 20) ? b : c;
 };
-const coinsWord = (n) => plural(n, "монету", "монеты", "монет");
+const coinsWord = (n) => {
+    const v = Math.round((Number(n) || 0) * 10) / 10;
+    return Number.isInteger(v) ? plural(v, "монету", "монеты", "монет") : "монеты";
+};
 function wallet() {
     const t = coinInf ? "∞" : money(coins);
     if ($("wcoins")) $("wcoins").textContent = t;
 }
 /* цена покупки и продажи считается от ценности предмета */
-const buyPrice = (id) => Math.max(2, Math.round(by(id).v * 2));
-const sellPrice = (id) => Math.max(1, Math.round(by(id).v));
+const buyPrice = (id) => Math.max(1, Math.round(by(id).v * 2));
+const sellPrice = (id) => {
+    const it = by(id);
+    if (!it) return 0;
+    return it.sv != null ? it.sv : it.v;
+};
 const saleRoll = (id) => {
     const rg = sellRange(id);
     return rg ? rg[0] + Math.floor(Math.random() * (rg[1] - rg[0] + 1)) : sellPrice(id);
@@ -106,7 +116,7 @@ function shBuy(id, n) {
     }
     if (!coinInf) coins -= price * can;
     inv[id] = (inv[id] || 0) + can;
-    got[id] = 1;
+    markGot(id);
     snd(660, 0.07, "square");
     shNote = "Куплено: " + by(id).n + " ×" + can + " за " + money(price * can) + " " + coinsWord(price * can) + ".";
     render();

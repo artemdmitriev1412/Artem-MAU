@@ -69,7 +69,7 @@ function applySave(s) {
             if (by(sg) && !by(sg).nw && sg !== bet && ok(sg)) tgt = sg;
         }
         if (s.got) for (const k in s.got) if (by(k)) got[k] = 1;
-        if (s.coins != null && isFinite(+s.coins)) coins = Math.max(0, Math.floor(+s.coins));
+        if (s.coins != null && isFinite(+s.coins)) coins = Math.max(0, Math.round(+s.coins * 100) / 100);
         coinInf = !!s.cinf;
         if (s.auto != null && isFinite(+s.auto)) autoOwned = +s.auto > 0;
         autoPaused = !!s.ap;

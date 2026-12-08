@@ -42,7 +42,7 @@ if (typeof claude === "undefined" || !claude) {
                 for (const k in d.got || {}) if (by(k)) got[k] = 1;
                 for (const k in inv) got[k] = 1;
                 if (d.csl) chestSL = Math.max(10, Math.min(MAXC, Math.floor(+d.csl) || 10));
-                if (d.coins != null && isFinite(+d.coins)) coins = Math.max(coins, Math.floor(+d.coins));
+                if (d.coins != null && isFinite(+d.coins)) coins = Math.max(coins, Math.round(+d.coins * 100) / 100);
                 if (d.cinf) coinInf = true;
                 {
                     const co = {};

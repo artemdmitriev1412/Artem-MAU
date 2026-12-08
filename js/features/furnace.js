@@ -165,7 +165,7 @@ function doSmelt(all) {
     inv[fIn] -= items;
     if (inv[fIn] <= 0) delete inv[fIn];
     inv[r.out] = have(r.out) + n;
-    got[r.out] = 1;
+    markGot(r.out);
     fBusy = true;
     $("fflame").classList.add("on");
     $("fbar").style.width = "100%";

@@ -26,6 +26,7 @@ const have = (id) => inv[id] || 0;
 const RECIPES = [
     { id: "planks", out: "planks", n: 4, shapeless: ["log"] },
     { id: "stick", out: "stick", n: 4, pat: ["p", "p"], key: { p: "planks" } },
+    { id: "snowblock", out: "snowblock", n: 1, pat: ["ss", "ss"], key: { s: "snowball" } },
     { id: "torch", out: "torch", n: 4, pat: ["c", "s"], key: { c: "coal", s: "stick" } },
     { id: "torch2", out: "torch", n: 4, pat: ["c", "s"], key: { c: "charcoal", s: "stick" } },
     { id: "tnt", out: "tnt", n: 1, pat: ["gsg", "sgs", "gsg"], key: { g: "gunp", s: "sand" } },
@@ -45,7 +46,7 @@ const RECIPES = [
     { id: "cublock", out: "cublock", n: 1, pat: ["ccc", "ccc", "ccc"], key: { c: "copper" } },
     { id: "lapblock", out: "lapblock", n: 1, pat: ["lll", "lll", "lll"], key: { l: "lapis" } },
     { id: "redblock", out: "redblock", n: 1, pat: ["rrr", "rrr", "rrr"], key: { r: "red" } },
-    { id: "qblock", out: "qblock", n: 1, pat: ["qqq", "qqq", "qqq"], key: { q: "quartz" } },
+    { id: "qblock", out: "qblock", n: 1, pat: ["qq", "qq"], key: { q: "quartz" } },
     { id: "eblock", out: "eblock", n: 1, pat: ["eee", "eee", "eee"], key: { e: "em" } },
 ];
 [
@@ -147,12 +148,6 @@ function pruneGrid() {
         if (c[id] > have(id)) grid[i] = null;
     });
 }
-function toastGot(id) {
-    $("ti").src = by(id).img;
-    $("tn").textContent = by(id).n;
-    $("toast").classList.add("on");
-    setTimeout(() => $("toast").classList.remove("on"), 3200);
-}
 function renderCraft() {
     pruneGrid();
     const g = $("cg");
@@ -244,12 +239,10 @@ function doCraft() {
             if (inv[id] <= 0) delete inv[id];
         }
     });
-    const first = !got[rc.out];
     inv[rc.out] = have(rc.out) + rc.n;
-    got[rc.out] = 1;
+    markGot(rc.out);
     snd(660, 0.12, "square");
     setTimeout(() => snd(990, 0.2, "square"), 110);
-    if (first) toastGot(rc.out);
     lastRc = rc;
     fillRecipe(rc, true); // сразу готовим следующий такой же крафт, если хватает материалов
     render();

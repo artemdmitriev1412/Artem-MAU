@@ -1,8 +1,12 @@
 /* Кликер: генератор предметов и таблица шансов. */
 
 /* ===== Кликер: генератор случайных предметов (10 в день) ===== */
-const clkPrice = (id) => Math.max(1, Math.round(by(id).v));
+const clkPrice = (id) => {
+    const it = by(id);
+    return it && it.sv != null ? it.sv : it.v;
+};
 function coinWord(n) {
+    if (!Number.isInteger(n)) return "монеты";
     const a = Math.abs(n) % 100,
         b = a % 10;
     if (a > 10 && a < 20) return "монет";
@@ -256,6 +260,7 @@ $("clkgo").onclick = () => {
         clearTimeout(rollTimer);
         box.classList.remove("roll", "secret-roll");
         inv[it.id] = (inv[it.id] || 0) + 1;
+        markGot(it.id);
         if (!clkInf) clkUsed = Math.min(CLICKS_MAX, clkUsed + 1);
         clkLast = it.id;
         clkBusy = false;

@@ -1,6 +1,6 @@
 // Service Worker: офлайн-оболочка приложения.
-const VERSION = "2026.12.04";
-const REVISION = "5";
+const VERSION = "2026.12.08";
+const REVISION = "3";
 const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
 const RUNTIME_CACHE = `mcw-runtime-${VERSION}-${REVISION}`;
 const NETWORK_TIMEOUT = 4000;
@@ -32,6 +32,7 @@ const SHELL = [
   "./js/core/utils.js",
   "./js/data/items.js",
   "./js/core/state.js",
+  "./js/core/achievements.js",
   "./js/core/save.js",
   "./js/core/sound.js",
   "./js/features/events.js",
@@ -113,6 +114,8 @@ const SHELL = [
   "./assets/img/items/redore.png",
   "./assets/img/items/sand.png",
   "./assets/img/items/scrap.png",
+  "./assets/img/items/snowball.png",
+  "./assets/img/items/snowblock.png",
   "./assets/img/items/spick.png",
   "./assets/img/items/ssword.png",
   "./assets/img/items/stick.png",

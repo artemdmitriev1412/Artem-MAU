@@ -83,6 +83,7 @@ function fromChest(id, want) {
     chest[id] -= n;
     if (chest[id] <= 0) delete chest[id];
     inv[id] = (inv[id] || 0) + n;
+    markGot(id);
     snd(500, 0.06, "square");
     chestMsg("Возвращено " + n + "× " + by(id).n + " в инвентарь." + (n < w ? " " + NO_ROOM : ""));
     render();
