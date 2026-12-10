@@ -158,7 +158,7 @@
 .adm-actions .btn {
     flex: 1 1 118px;
     width: auto;
-    margin-top: 0;
+    margin: 0;
 }
 .adm-msg {
     min-height: 1.4em;
@@ -208,7 +208,7 @@
 }
 .adm .row .btn {
     flex: 0 0 auto;
-    margin-top: 0;
+    margin: 0;
 }
 .adm-actions .btn.on {
     color: #06210f;
@@ -216,11 +216,114 @@
     border-color: transparent;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
-@media (max-width: 380px) {
+@media (max-width: 640px) {
+    .adm {
+        padding: 6px;
+    }
     .adm-card {
+        max-height: calc(100vh - 12px);
         padding: 10px;
+        border-radius: 16px;
+    }
+    .adm-head {
+        gap: 8px;
+        margin-bottom: 6px;
+    }
+    .adm-head h2 {
+        font-size: 16px;
+    }
+    .adm-x {
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+        border-radius: 10px;
+    }
+    .adm-status {
+        margin-bottom: 6px;
+        font-size: 11px;
+        line-height: 1.35;
+    }
+    .adm-two {
+        gap: 6px;
+    }
+    .adm .sec {
+        margin: 7px 0;
+        padding: 9px;
+        border-radius: 12px;
+    }
+    .adm .sec h3 {
+        margin-bottom: 6px;
+        font-size: 10px;
+    }
+    .adm .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px;
+        margin: 6px 0;
+    }
+    .adm .row input,
+    .adm .row select {
+        width: 100%;
+        min-width: 0;
+        padding: 7px 9px;
+        font-size: 12.5px;
+    }
+    .adm .row select + input[type="number"] {
+        width: 74px;
+    }
+    .adm .row .btn {
+        width: auto;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    .adm-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 6px;
+    }
+    .adm-actions .btn {
+        width: 100%;
+        min-height: 36px;
+        margin: 0;
+        padding: 8px 6px;
+        font-size: 11.5px;
+        line-height: 1.2;
+    }
+    .adm-actions .btn:nth-child(odd):last-child {
+        grid-column: 1 / -1;
     }
     .adm-grid {
-        grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+        gap: 4px;
+        max-height: 30vh;
+        margin-top: 6px;
+    }
+    .adm-item {
+        min-height: 64px;
+        gap: 2px;
+        padding: 5px 3px;
+    }
+    .adm-item img {
+        width: 26px;
+        height: 26px;
+    }
+    .adm-item span {
+        font-size: 9px;
+    }
+    .adm-msg {
+        margin-top: 6px;
+        font-size: 11px;
+    }
+}
+@media (max-width: 380px) {
+    .adm-card {
+        padding: 8px;
+    }
+    .adm-grid {
+        grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    }
+    .adm-actions .btn {
+        font-size: 11px;
     }
 }
