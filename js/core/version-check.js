@@ -87,7 +87,9 @@ function hideAppUpdate() {
 }
 
 function renderAppUpdate() {
-    if (!pendingAppVersion || updateModalOpen()) {
+    const start = document.getElementById("startMenu");
+    const startOpen = !!(start && start.classList.contains("on"));
+    if (!pendingAppVersion || updateModalOpen() || startOpen) {
         hideAppUpdate();
         return;
     }

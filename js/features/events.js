@@ -42,7 +42,8 @@ function gameOverOn() {
 function checkGameOver() {
     const g = $("gob");
     if (!g) return;
-    const busy = spinning || $("upd").classList.contains("on");
+    const start = $("startMenu");
+    const busy = spinning || $("upd").classList.contains("on") || (start && start.classList.contains("on"));
     const on = gameOverOn() && !busy && tab !== "chest";
     if (on) {
         const ch = slotsOf(chest) > 0;

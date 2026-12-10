@@ -68,6 +68,7 @@ function autoRun() {
     if (!bet || !tgt || !by(bet) || !by(tgt) || !ok(tgt)) return;
     if (!((inv[bet] || 0) > 0) || room(tgt) < 1) return;
     if ($("upd").classList.contains("on") || $("gob").classList.contains("on")) return;
+    if ($("startMenu") && $("startMenu").classList.contains("on")) return;
     if ($("ov").classList.contains("on")) return;
     const go = $("go");
     if (!go.disabled) go.click();

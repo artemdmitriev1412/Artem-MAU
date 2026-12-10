@@ -2,7 +2,8 @@
 
 function closeMenu() {
     $("mnusc").classList.remove("on");
-    document.body.classList.remove("lock");
+    const start = $("startMenu");
+    if (!start || !start.classList.contains("on")) document.body.classList.remove("lock");
 }
 function setTab(t) {
     tab = TABS.includes(t) ? t : "roulette";

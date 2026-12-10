@@ -1,7 +1,8 @@
 // Service Worker: офлайн-оболочка приложения.
-const VERSION = "2026.11.18";
-const SHELL_CACHE = `mcw-shell-${VERSION}`;
-const RUNTIME_CACHE = `mcw-runtime-${VERSION}`;
+const VERSION = "2026.12.10";
+const REVISION = "1";
+const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
+const RUNTIME_CACHE = `mcw-runtime-${VERSION}-${REVISION}`;
 const NETWORK_TIMEOUT = 4000;
 
 // Всё, что нужно для запуска игры без сети.
@@ -11,6 +12,7 @@ const SHELL = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
+  "./minecraft.ttf",
   "./css/core.css",
   "./css/wheel.css",
   "./css/clicker.css",
@@ -22,14 +24,15 @@ const SHELL = [
   "./css/shop.css",
   "./css/offers.css",
   "./css/updates.css",
+  "./css/start.css",
   "./css/responsive.css",
   "./css/admin.css",
   "./css/effects.css",
   "./js/effects/touch.js",
-  "./js/admin-vault.js",
   "./js/core/utils.js",
   "./js/data/items.js",
   "./js/core/state.js",
+  "./js/core/achievements.js",
   "./js/core/save.js",
   "./js/core/sound.js",
   "./js/features/events.js",
@@ -46,6 +49,7 @@ const SHELL = [
   "./js/core/version-check.js",
   "./js/ui/menu.js",
   "./js/ui/icons.js",
+  "./js/ui/start.js",
   "./js/admin/admin.js",
   "./js/main.js",
   "./js/effects/tap.js",
@@ -110,6 +114,8 @@ const SHELL = [
   "./assets/img/items/redore.png",
   "./assets/img/items/sand.png",
   "./assets/img/items/scrap.png",
+  "./assets/img/items/snowball.png",
+  "./assets/img/items/snowblock.png",
   "./assets/img/items/spick.png",
   "./assets/img/items/ssword.png",
   "./assets/img/items/stick.png",

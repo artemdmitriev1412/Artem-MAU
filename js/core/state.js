@@ -5,7 +5,7 @@ let betK = -1;
 const SL = 27,
     ST = 64;
 /* --- размер стака как в Minecraft: 64 / 16 / 1 --- */
-const S16 = new Set(["pearl"]),
+const S16 = new Set(["pearl", "snowball"]),
     S1 = new Set(["wpick", "spick", "ipick", "dpick", "wsword", "ssword", "isword", "dsword"]),
     stk = (id) => (S1.has(id) ? 1 : S16.has(id) ? 16 : ST);
 /* --- ограничение: цель не может быть ценнее ставки больше чем в MAXR раз --- */

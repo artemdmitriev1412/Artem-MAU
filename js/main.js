@@ -6,6 +6,8 @@ if (CATALOG_ONLY) document.body.classList.add("catalog-only");
 else {
     setTab(tab);
     renderUpdates();
-    showUpd();
     ownerInit();
+    // Обновление показываем после выбора режима; если стартового меню нет — сразу.
+    const start = $("startMenu");
+    if (!start || !start.classList.contains("on")) showUpd();
 }

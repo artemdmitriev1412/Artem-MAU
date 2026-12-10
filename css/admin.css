@@ -1,6 +1,6 @@
-/* Скрытая админ-панель. */
+/* Читы: панель только для творческого режима. */
 
-/* ---------- скрытая админ-панель ---------- */
+/* ---------- читы ---------- */
 #ttl {
     user-select: none;
     -webkit-user-select: none;
@@ -185,6 +185,17 @@
 .adm .sec {
     margin: 10px 0;
 }
+.adm .sec h3 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8ef0bd;
+}
+.adm .row {
+    margin: 0;
+}
 .adm .row label {
     flex: 1 1 100%;
 }
@@ -197,6 +208,13 @@
 }
 .adm .row .btn {
     flex: 0 0 auto;
+    margin-top: 0;
+}
+.adm-actions .btn.on {
+    color: #06210f;
+    background: linear-gradient(180deg, #59eda0 0%, #2ec97f 45%, #14a564 100%);
+    border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 @media (max-width: 380px) {
     .adm-card {

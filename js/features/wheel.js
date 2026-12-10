@@ -23,7 +23,7 @@ function slot(el, id, n) {
         const it = by(id),
             rg = sellRange(id);
         el.dataset.tip = it.n;
-        el.dataset.sub = "Ценность: " + (rg ? rg[0].toLocaleString("ru-RU") + "+" : it.v);
+        el.dataset.sub = "Ценность: " + (rg ? money(rg[0]) + "+" : money(it.v));
     } else {
         delete el.dataset.tip;
     }
@@ -266,17 +266,11 @@ $("go").onclick = () => {
         let m, cl;
         if (win) {
             inv[t] = (inv[t] || 0) + 1;
+            markGot(t);
             m = "Успех! Получено: " + by(t).n;
             cl = "win";
             snd(660, 0.12, "square");
             setTimeout(() => snd(990, 0.25, "square"), 120);
-            if (!got[t]) {
-                got[t] = 1;
-                $("ti").src = by(t).img;
-                $("tn").textContent = by(t).n;
-                $("toast").classList.add("on");
-                setTimeout(() => $("toast").classList.remove("on"), 3200);
-            }
         } else {
             inv[b] -= 1;
             if (inv[b] <= 0) delete inv[b];
