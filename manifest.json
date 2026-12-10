@@ -1,10 +1,11 @@
 {
-  "name": "MineUpgrade",
+  "name": "McUpgrade",
   "short_name": "McUpgrade",
+  "description": "Браузерный кликер, крафт и колесо фортуны в стиле Майнкрафт",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#05080a",
+  "background_color": "#121212",
   "theme_color": "#000000",
   "icons": [
     {
