@@ -29,8 +29,8 @@
     position: absolute;
     inset: auto 0 0;
     z-index: 1;
-    height: 18%;
-    background: linear-gradient(180deg, transparent, #05080a 72%);
+    height: 15%;
+    background: linear-gradient(180deg, transparent, #05080a 88%);
     pointer-events: none;
 }
 
@@ -46,7 +46,8 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(120% 90% at 50% 0%, #173b2e 0%, #0b1a1a 38%, #05090b 78%, #030507 100%);
+        radial-gradient(100% 78% at 50% 14%, rgba(61, 220, 138, 0.16), transparent 70%),
+        linear-gradient(180deg, #173b2e 0%, #123229 24%, #0d271f 46%, #081a16 68%, #050f0c 86%, #040907 100%);
 }
 .pano-stars {
     position: absolute;
@@ -66,9 +67,9 @@
 .pano-glow {
     position: absolute;
     inset: -20% -10% auto;
-    height: 60%;
-    background: radial-gradient(50% 60% at 50% 30%, rgba(61, 220, 138, 0.28), transparent 70%);
-    filter: blur(30px);
+    height: 76%;
+    background: radial-gradient(50% 64% at 50% 30%, rgba(61, 220, 138, 0.26), transparent 72%);
+    filter: blur(34px);
 }
 .pano-mountains {
     position: absolute;
@@ -266,17 +267,19 @@
     position: absolute;
     left: -15%;
     right: -15%;
-    bottom: -10%;
-    height: 42%;
+    bottom: -8%;
+    height: 38%;
     background-image:
-        linear-gradient(180deg, rgba(5, 10, 8, 0.15) 0%, rgba(4, 8, 6, 0.85) 60%, #030605 100%),
+        linear-gradient(180deg, rgba(5, 10, 8, 0) 0%, rgba(4, 8, 6, 0.34) 42%, rgba(3, 6, 5, 0.76) 100%),
         url("../assets/img/dirt.png");
     background-size: auto, 128px;
     background-position: center, center;
     transform: perspective(620px) rotateX(62deg);
     transform-origin: bottom center;
-    opacity: 0.9;
-    filter: brightness(0.78) saturate(0.85);
+    opacity: 0.72;
+    filter: brightness(0.8) saturate(0.85);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 100%);
 }
 .pano-ground::before {
     content: "";
@@ -291,20 +294,20 @@
 .pano-fog {
     position: absolute;
     inset: auto 0 0;
-    height: 34%;
-    background: linear-gradient(180deg, transparent, rgba(4, 8, 6, 0.75) 55%, #040807 100%);
+    height: 38%;
+    background: linear-gradient(180deg, transparent, rgba(4, 8, 6, 0.26) 55%, rgba(3, 6, 5, 0.72) 100%);
 }
 .pano-vignette {
     position: absolute;
     inset: 0;
-    background: radial-gradient(120% 100% at 50% 42%, transparent 30%, rgba(2, 4, 5, 0.55) 72%, rgba(2, 4, 5, 0.92) 100%);
+    background: radial-gradient(120% 100% at 50% 42%, transparent 42%, rgba(2, 4, 5, 0.42) 78%, rgba(2, 4, 5, 0.78) 100%);
 }
 .pano-vignette::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
-    height: 24%;
-    background: linear-gradient(180deg, transparent 0%, #05080a 78%);
+    height: 18%;
+    background: linear-gradient(180deg, transparent 0%, #05080a 92%);
 }
 
 /* ---------- содержимое меню ---------- */
@@ -608,6 +611,15 @@
     }
     .start-title {
         font-size: clamp(34px, 12.5vw, 60px);
+    }
+    .pano-mountains.front {
+        display: none;
+    }
+    .pano-ground {
+        display: none;
+    }
+    .pano-fog {
+        height: 32%;
     }
     .start-modes {
         grid-template-columns: 1fr;

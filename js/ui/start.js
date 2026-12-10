@@ -109,4 +109,6 @@ document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
 document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
 initStartMenu();
 setModeBadge(GAME_MODE);
-if (typeof CATALOG_ONLY === "undefined" || !CATALOG_ONLY) startMenuOpen();
+// Главное меню показываем только при первом запуске, когда режим ещё не выбран.
+// Иначе после обновления страницы сразу возвращаемся на последнюю вкладку.
+if ((typeof CATALOG_ONLY === "undefined" || !CATALOG_ONLY) && !readGameMode()) startMenuOpen();
