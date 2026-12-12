@@ -50,30 +50,17 @@ function ownerTab() {
         if (!show) b.classList.remove("on");
     }
     if (l) l.hidden = !show;
-    if (!show) ownerClose();
+    if (!show && typeof tab !== "undefined" && tab === "cheats" && typeof setTab === "function") setTab("roulette");
 }
 
 function ownerOpen() {
-    if (typeof GAME_MODE !== "undefined" && GAME_MODE !== "creative") return;
-    const adm = $("adm");
-    if (!adm) return;
     ownerTab();
-    if (!admFilled) admFill();
-    adm.classList.add("on");
-    $("admBody").hidden = false;
-    $("admBody").removeAttribute("inert");
-    admRefresh();
-    admMsg("");
-    setTimeout(() => {
-        const x = $("admClose");
-        if (x && adm.classList.contains("on")) x.focus();
-    }, 40);
+    if (typeof GAME_MODE === "undefined" || GAME_MODE !== "creative") return;
+    setTab("cheats");
 }
 
 function ownerClose() {
-    const adm = $("adm");
-    if (adm) adm.classList.remove("on");
-    admMsg("");
+    if (typeof tab !== "undefined" && tab === "cheats") setTab("roulette");
     if (typeof checkGameOver === "function") checkGameOver();
 }
 
@@ -198,7 +185,6 @@ function admReset() {
 }
 
 function ownerInit() {
-    $("admClose").onclick = ownerClose;
     const bind = (id, fn) => {
         const e = $(id);
         if (e) e.onclick = fn;
@@ -237,7 +223,7 @@ function ownerInit() {
     window.addEventListener("pointerup", stop);
     ttl.addEventListener("contextmenu", (e) => e.preventDefault());
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && $("adm").classList.contains("on")) ownerClose();
+        if (e.key === "Escape" && tab === "cheats") ownerClose();
     });
     if (new URLSearchParams(location.search).has("admin")) {
         try {
