@@ -606,6 +606,9 @@
     .pano-mountains.front {
         display: none;
     }
+    .pano-world {
+        display: none;
+    }
     .pano-ground {
         display: none;
     }
@@ -638,10 +641,10 @@
         width: 42px;
     }
     .pano-rail.left {
-        left: calc(7% - 15px);
+        left: calc(7% - 5px);
     }
     .pano-rail.right {
-        right: calc(7% - 15px);
+        right: calc(7% - 5px);
     }
     .pano-item {
         width: 20px;
