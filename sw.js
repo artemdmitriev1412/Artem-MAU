@@ -1,5 +1,5 @@
 // Service Worker: офлайн-оболочка приложения.
-const VERSION = "2026.12.12";
+const VERSION = "2026.12.12.1";
 const REVISION = "1";
 const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
 const RUNTIME_CACHE = `mcw-runtime-${VERSION}-${REVISION}`;
