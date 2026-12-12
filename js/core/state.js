@@ -122,7 +122,7 @@ const dayKey = () => {
 let storeOk = true;
 const SAVE_KEY = "mcw2",
     SLOT_KEY = "mcw2_slots",
-    TABS = ["roulette", "craft", "furnace", "chest", "shop", "offers", "updates"];
+    TABS = ["roulette", "craft", "furnace", "chest", "shop", "offers", "updates", "cheats"];
 let pendingSync = false,
     suppressSave = false;
 function resetGameState() {

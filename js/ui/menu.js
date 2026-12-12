@@ -6,6 +6,7 @@ function closeMenu() {
     if (!start || !start.classList.contains("on")) document.body.classList.remove("lock");
 }
 function setTab(t) {
+    if (t === "cheats" && (typeof GAME_MODE === "undefined" || GAME_MODE !== "creative")) t = "roulette";
     tab = TABS.includes(t) ? t : "roulette";
     held = null;
     closeMenu();
@@ -18,7 +19,8 @@ function setTab(t) {
     $("pg5").hidden = t !== "shop";
     $("pg6").hidden = t !== "updates";
     $("pg9").hidden = t !== "offers";
-    $("invblock").hidden = t === "updates";
+    $("pg10").hidden = t !== "cheats";
+    $("invblock").hidden = t === "updates" || t === "cheats";
     [
         ["t1", "roulette"],
         ["t4", "shop"],
@@ -27,6 +29,7 @@ function setTab(t) {
         ["t7", "furnace"],
         ["t3", "chest"],
         ["t5", "updates"],
+        ["t9", "cheats"],
     ].forEach(([b, k]) => {
         const e = $(b);
         if (e) e.classList.toggle("on", t === k);
@@ -34,6 +37,11 @@ function setTab(t) {
     if (t !== "chest" && $("chh")) $("chh").textContent = "";
     if (t === "updates") renderUpdates();
     if (t === "shop") shopMsg("");
+    if (t === "cheats") {
+        if (typeof admFill === "function") admFill();
+        if (typeof admRefresh === "function") admRefresh();
+        if (typeof admMsg === "function") admMsg("");
+    }
     render();
     save();
 }

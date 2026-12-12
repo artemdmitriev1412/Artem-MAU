@@ -262,6 +262,47 @@
                         <p class="ofr-msg" id="automsg"></p>
                     </div>
                 </div>
+                <div id="pg10" class="adm-page" hidden>
+                    <h2>Читы</h2>
+                    <p class="adm-status">Монеты: <b id="admCoins">0</b> · Инвентарь: <b id="admSlots">0 / 27</b> · Сундук: <b id="admChest">0 / 10</b></p>
+                    <div class="adm-two">
+                        <section class="sec">
+                            <h3>Монеты</h3>
+                            <div class="row adm-coin-row">
+                                <input id="admCoinAmount" type="number" min="1" step="1" value="1000" aria-label="Сколько монет начислить" />
+                                <button class="btn sm" id="admCoinAdd" type="button">Начислить</button>
+                            </div>
+                            <div class="adm-actions">
+                                <button class="btn sm" id="admCoinZero" type="button">Обнулить</button>
+                                <button class="btn sm" id="admCoinInf" type="button" aria-pressed="false">∞ монеты</button>
+                            </div>
+                        </section>
+                        <section class="sec">
+                            <h3>Предметы</h3>
+                            <div class="row">
+                                <select id="admItemPick" aria-label="Предмет"></select>
+                                <input id="admItemCount" type="number" min="1" step="1" value="64" aria-label="Количество" />
+                            </div>
+                            <div class="adm-actions">
+                                <button class="btn sm" id="admItemGive" type="button">Выдать</button>
+                                <button class="btn sm" id="admItemFill" type="button">Заполнить</button>
+                                <button class="btn sm" id="admItemAll" type="button">Все по 1</button>
+                            </div>
+                        </section>
+                    </div>
+                    <section class="sec">
+                        <h3>Прогресс</h3>
+                        <div class="adm-actions">
+                            <button class="btn sm" id="admChestSlots" type="button">+10 слотов сундука</button>
+                            <button class="btn sm" id="admAuto" type="button" aria-pressed="false">Автокликер</button>
+                            <button class="btn sm" id="admLuck" type="button">Удача</button>
+                            <button class="btn sm" id="admClearInv" type="button">Очистить инвентарь</button>
+                            <button class="btn sm" id="admClearChest" type="button">Очистить сундук</button>
+                            <button class="btn sm" id="admReset" type="button">Сбросить прогресс</button>
+                        </div>
+                        <p class="adm-msg" id="admMsg"></p>
+                    </section>
+                </div>
                 <div id="pg6" hidden>
                     <div class="uhdr">
                         <h2>Обновление</h2>
@@ -341,54 +382,6 @@
                 <p class="hint" id="gohint">Предметы и монеты закончились.</p>
                 <button class="btn" id="gotake" type="button" hidden>Забрать из сундука</button>
                 <button class="btn" id="gostart" type="button">Начать заново</button>
-            </div>
-        </div>
-        <div class="adm" id="adm">
-            <div class="gui adm-card">
-                <div class="adm-head">
-                    <h2>Читы</h2>
-                    <button class="adm-x" id="admClose" type="button" aria-label="Закрыть">×</button>
-                </div>
-                <div id="admBody">
-                    <p class="adm-status">Монеты: <b id="admCoins">0</b> · Инвентарь: <b id="admSlots">0 / 27</b> · Сундук: <b id="admChest">0 / 10</b></p>
-                    <div class="adm-two">
-                        <section class="sec">
-                            <h3>Монеты</h3>
-                            <div class="row adm-coin-row">
-                                <input id="admCoinAmount" type="number" min="1" step="1" value="1000" aria-label="Сколько монет начислить" />
-                                <button class="btn sm" id="admCoinAdd" type="button">Начислить</button>
-                            </div>
-                            <div class="adm-actions">
-                                <button class="btn sm" id="admCoinZero" type="button">Обнулить</button>
-                                <button class="btn sm" id="admCoinInf" type="button" aria-pressed="false">∞ монеты</button>
-                            </div>
-                        </section>
-                        <section class="sec">
-                            <h3>Предметы</h3>
-                            <div class="row">
-                                <select id="admItemPick" aria-label="Предмет"></select>
-                                <input id="admItemCount" type="number" min="1" step="1" value="64" aria-label="Количество" />
-                            </div>
-                            <div class="adm-actions">
-                                <button class="btn sm" id="admItemGive" type="button">Выдать</button>
-                                <button class="btn sm" id="admItemFill" type="button">Заполнить</button>
-                                <button class="btn sm" id="admItemAll" type="button">Все по 1</button>
-                            </div>
-                        </section>
-                    </div>
-                    <section class="sec">
-                        <h3>Прогресс</h3>
-                        <div class="adm-actions">
-                            <button class="btn sm" id="admChestSlots" type="button">+10 слотов сундука</button>
-                            <button class="btn sm" id="admAuto" type="button" aria-pressed="false">Автокликер</button>
-                            <button class="btn sm" id="admLuck" type="button">Удача</button>
-                            <button class="btn sm" id="admClearInv" type="button">Очистить инвентарь</button>
-                            <button class="btn sm" id="admClearChest" type="button">Очистить сундук</button>
-                            <button class="btn sm" id="admReset" type="button">Сбросить прогресс</button>
-                        </div>
-                        <p class="adm-msg" id="admMsg"></p>
-                    </section>
-                </div>
             </div>
         </div>
         <div id="appUpdBar" class="app-upd" hidden>

@@ -24,10 +24,6 @@ function applyGameMode(m) {
     document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
     document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
     setModeBadge(GAME_MODE);
-    if (GAME_MODE === "hardcore") {
-        const adm = $("adm");
-        if (adm) adm.classList.remove("on");
-    }
     if (typeof ownerTab === "function") ownerTab(GAME_MODE === "creative");
 }
 function saveGameMode(m) {
