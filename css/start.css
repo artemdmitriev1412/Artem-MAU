@@ -254,6 +254,12 @@
     --s: 46px;
     animation-delay: -2s;
 }
+.pano-item.i9,
+.pano-item.i10,
+.pano-item.i11,
+.pano-item.i12 {
+    display: none;
+}
 .pano-ground {
     position: absolute;
     left: -15%;
@@ -628,7 +634,7 @@
     }
     .pano-rail {
         top: 9%;
-        bottom: 30%;
+        bottom: 9%;
         width: 42px;
     }
     .pano-rail.left {
@@ -640,6 +646,12 @@
     .pano-item {
         width: 20px;
         height: 20px;
+    }
+    .pano-item.i9,
+    .pano-item.i10,
+    .pano-item.i11,
+    .pano-item.i12 {
+        display: block;
     }
     .pano-cube.c1,
     .pano-cube.c3,
