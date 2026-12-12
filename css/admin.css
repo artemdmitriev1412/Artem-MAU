@@ -261,10 +261,6 @@
         gap: 6px;
         margin: 6px 0;
     }
-    .adm .row.adm-coin-row {
-        grid-template-columns: 112px auto;
-        justify-content: start;
-    }
     .adm .row input,
     .adm .row select {
         width: 100%;
