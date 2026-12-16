@@ -615,7 +615,7 @@
     }
     .pano-mountains.back {
         bottom: 0;
-        height: 93%;
+        height: 100%;
         background: linear-gradient(180deg, #1b4d3a 0%, #0a1c14 66.7%, #071710 100%);
         clip-path: polygon(
             0 62.2%,

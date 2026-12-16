@@ -12,7 +12,9 @@ function mailGiftKey(g) {
     return "g:" + (g && g.id != null ? g.id : "");
 }
 function mailUpdateList() {
-    return (Array.isArray(UPDATES) ? UPDATES : []).map((u, i) => ({
+    // В почте по умолчанию показываем только последнее обновление,
+    // а не всю старую историю версий.
+    return (Array.isArray(UPDATES) ? UPDATES : []).slice(0, 1).map((u, i) => ({
         id: mailUpdateKey(u) || "u:" + i,
         type: "update",
         v: u.v || "",
