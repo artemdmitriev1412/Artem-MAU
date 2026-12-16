@@ -71,6 +71,12 @@
         padding-left: 8px;
         padding-right: 8px;
     }
+    .hdr {
+        gap: 6px;
+    }
+    .hdr-tools {
+        gap: 4px;
+    }
     h1 {
         font-size: 13.5px;
     }

@@ -43,14 +43,22 @@ function checkGameOver() {
     const g = $("gob");
     if (!g) return;
     const start = $("startMenu");
-    const busy = spinning || $("upd").classList.contains("on") || (start && start.classList.contains("on"));
+    const busy =
+        spinning ||
+        $("upd").classList.contains("on") ||
+        (typeof mailIsOpen === "function" && mailIsOpen()) ||
+        (typeof settingsIsOpen === "function" && settingsIsOpen()) ||
+        (typeof confirmIsOpen === "function" && confirmIsOpen()) ||
+        (start && start.classList.contains("on"));
     const on = gameOverOn() && !busy && tab !== "chest";
+    const ch = slotsOf(chest) > 0;
+    g.classList.toggle("chest", on && ch);
     if (on) {
-        const ch = slotsOf(chest) > 0;
-        $("gotitle").textContent = ch ? "Предметы закончились" : "Игра окончена!";
+        $("gokicker").textContent = ch ? "ИНВЕНТАРЬ ПУСТ" : "РЕСУРСЫ ИСЧЕРПАНЫ";
+        $("gotitle").textContent = ch ? "В сундуке есть предметы" : "Игра окончена!";
         $("gohint").textContent = ch
-            ? "В инвентаре пусто и монет нет. В сундуке ещё есть предметы — забери их, чтобы продолжить."
-            : "Предметы и монеты закончились.";
+            ? "В инвентаре пусто и монет нет, но в сундуке ещё есть предметы. Забери их, чтобы продолжить."
+            : "Предметы и монеты закончились. Начни заново, чтобы вернуться в игру.";
         $("gotake").hidden = !ch;
     }
     g.classList.toggle("on", on);

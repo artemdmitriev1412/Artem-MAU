@@ -1,23 +1,47 @@
 /* Сохранение, загрузка и синхронизация прогресса. */
 
-function readSave() {
-    const parse = (key) => {
-        try {
-            const v = JSON.parse(localStorage.getItem(key) || "null");
-            return v && typeof v === "object" ? v : null;
-        } catch (e) {
-            return null;
-        }
-    };
-    let s = parse(SAVE_KEY);
+function parseSave(key) {
+    try {
+        const v = JSON.parse(localStorage.getItem(key) || "null");
+        return v && typeof v === "object" ? v : null;
+    } catch (e) {
+        return null;
+    }
+}
+function legacySave() {
+    let s = parseSave(SAVE_BASE);
     if (!s) {
-        const box = parse(SLOT_KEY);
+        const box = parseSave(SLOT_KEY);
         if (box && Array.isArray(box.slots)) {
             const i = Math.max(0, Math.min(box.slots.length - 1, Math.floor(+box.active) || 0));
             s = box.slots[i] || box.slots.find((x) => x && typeof x === "object") || null;
         }
     }
     return s;
+}
+function clearLegacySave() {
+    try {
+        localStorage.removeItem(SAVE_BASE);
+        localStorage.removeItem(SLOT_KEY);
+    } catch (e) {}
+}
+/* Старое общее сохранение переносим только при первом запуске
+   в уже выбранный режим, чтобы миры не получили одинаковые предметы. */
+function readWorldSave(mode, allowLegacy) {
+    const s = parseSave(modeSaveKey(mode));
+    if (s || !allowLegacy) return s;
+    const old = legacySave();
+    if (!old) return null;
+    if (mode) {
+        try {
+            localStorage.setItem(modeSaveKey(mode), JSON.stringify(old));
+            clearLegacySave();
+        } catch (e) {}
+    }
+    return old;
+}
+function readSave() {
+    return readWorldSave(currentGameMode(), false);
 }
 function spillInv() {
     if (slotsOf(inv) <= SL) return;
@@ -87,21 +111,43 @@ function applySave(s) {
     }
 }
 function loadStore() {
-    applySave(readSave());
+    applySave(readWorldSave(storedGameMode(), true));
     if (!CATALOG_ONLY) {
         try {
             localStorage.removeItem(SLOT_KEY);
         } catch (e) {}
     }
 }
-function save(d) {
-    if (CATALOG_ONLY || suppressSave) return;
-    const data = { inv: d || inv, bet, tgt, got, chest, csl: chestSL, coins, cinf: coinInf ? 1 : 0, auto: autoOwned ? 1 : 0, ap: autoPaused ? 1 : 0, ff: fFuel, heat: fHeat, cd: clkDay, cu: clkUsed, cl: clkLuck, ci: clkInf ? 1 : 0, rm: rMode, tb: tab, ts: Date.now() };
+function loadWorldForMode(mode) {
+    const s = readWorldSave(mode, false);
+    const was = suppressSave;
+    suppressSave = true;
     try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+        applySave(s);
+        if (clkDay !== dayKey()) {
+            clkDay = dayKey();
+            clkUsed = 0;
+        }
+        for (const k in inv) got[k] = 1;
+        setTab(tab);
+    } finally {
+        suppressSave = was;
+    }
+}
+function saveSnapshot(d) {
+    return { inv: d || inv, bet, tgt, got, chest, csl: chestSL, coins, cinf: coinInf ? 1 : 0, auto: autoOwned ? 1 : 0, ap: autoPaused ? 1 : 0, ff: fFuel, heat: fHeat, cd: clkDay, cu: clkUsed, cl: clkLuck, ci: clkInf ? 1 : 0, rm: rMode, tb: tab, ts: Date.now() };
+}
+function saveWorldFor(mode, d) {
+    if (CATALOG_ONLY || suppressSave) return;
+    try {
+        localStorage.setItem(modeSaveKey(mode), JSON.stringify(saveSnapshot(d)));
     } catch (e) {
         storeOk = false;
     }
+}
+function save(d) {
+    if (CATALOG_ONLY || suppressSave) return;
+    saveWorldFor(currentGameMode(), d);
     if (typeof dbSave === "function") dbSave();
 }
 function syncFromAdmin() {

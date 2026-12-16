@@ -181,6 +181,7 @@ function render() {
     renderAutoBar();
     renderOffer();
     wallet();
+    if (typeof renderMailButton === "function") renderMailButton();
     if (!spinning) save();
     checkGameOver();
 }

@@ -5,7 +5,6 @@ window.MC_ITEMS = ITEMS.map((i) => ({ id: i.id, n: i.n, img: i.img, secret: !!i.
 if (CATALOG_ONLY) document.body.classList.add("catalog-only");
 else {
     setTab(tab);
-    renderUpdates();
     ownerInit();
     // Обновление показываем после выбора режима; если стартового меню нет — сразу.
     const start = $("startMenu");

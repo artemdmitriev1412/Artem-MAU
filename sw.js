@@ -1,5 +1,5 @@
 // Service Worker: офлайн-оболочка приложения.
-const VERSION = "2026.12.12.3";
+const VERSION = "1.0.0";
 const REVISION = "1";
 const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
 const RUNTIME_CACHE = `mcw-runtime-${VERSION}-${REVISION}`;
@@ -24,10 +24,14 @@ const SHELL = [
   "./css/shop.css",
   "./css/offers.css",
   "./css/updates.css",
+  "./css/mail.css",
+  "./css/settings.css",
+  "./css/confirm.css",
   "./css/start.css",
   "./css/responsive.css",
   "./css/admin.css",
   "./css/effects.css",
+  "./css/theme-light.css",
   "./js/effects/touch.js",
   "./js/core/utils.js",
   "./js/data/items.js",
@@ -35,6 +39,7 @@ const SHELL = [
   "./js/core/achievements.js",
   "./js/core/save.js",
   "./js/core/sound.js",
+  "./js/features/confirm.js",
   "./js/features/events.js",
   "./js/core/cloud.js",
   "./js/features/wheel.js",
@@ -45,7 +50,10 @@ const SHELL = [
   "./js/features/economy.js",
   "./js/features/offers.js",
   "./js/data/updates.js",
+  "./js/data/gifts.js",
   "./js/features/updates.js",
+  "./js/features/mail.js",
+  "./js/features/settings.js",
   "./js/core/version-check.js",
   "./js/ui/menu.js",
   "./js/ui/icons.js",

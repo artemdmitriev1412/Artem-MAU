@@ -17,10 +17,9 @@ function setTab(t) {
     $("pg8").hidden = t !== "furnace";
     $("pg4").hidden = t !== "chest";
     $("pg5").hidden = t !== "shop";
-    $("pg6").hidden = t !== "updates";
     $("pg9").hidden = t !== "offers";
     $("pg10").hidden = t !== "cheats";
-    $("invblock").hidden = t === "updates" || t === "cheats";
+    $("invblock").hidden = t === "cheats";
     [
         ["t1", "roulette"],
         ["t4", "shop"],
@@ -28,14 +27,12 @@ function setTab(t) {
         ["t2", "craft"],
         ["t7", "furnace"],
         ["t3", "chest"],
-        ["t5", "updates"],
         ["t9", "cheats"],
     ].forEach(([b, k]) => {
         const e = $(b);
         if (e) e.classList.toggle("on", t === k);
     });
     if (t !== "chest" && $("chh")) $("chh").textContent = "";
-    if (t === "updates") renderUpdates();
     if (t === "shop") shopMsg("");
     if (t === "cheats") {
         if (typeof admFill === "function") admFill();
@@ -65,7 +62,6 @@ $("t7").onclick = () => setTab("furnace");
 $("t3").onclick = () => setTab("chest");
 $("t4").onclick = () => setTab("shop");
 $("t10").onclick = () => setTab("offers");
-$("t5").onclick = () => setTab("updates");
 $("shbuy").onclick = () => {
     shMode = "buy";
     $("shbuy").classList.add("on");

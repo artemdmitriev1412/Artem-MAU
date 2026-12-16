@@ -31,10 +31,14 @@
         <link rel="stylesheet" href="css/shop.css">
         <link rel="stylesheet" href="css/offers.css">
         <link rel="stylesheet" href="css/updates.css">
+        <link rel="stylesheet" href="css/mail.css">
+        <link rel="stylesheet" href="css/settings.css">
+        <link rel="stylesheet" href="css/confirm.css">
         <link rel="stylesheet" href="css/start.css">
         <link rel="stylesheet" href="css/responsive.css">
         <link rel="stylesheet" href="css/admin.css">
         <link rel="stylesheet" href="css/effects.css">
+        <link rel="stylesheet" href="css/theme-light.css">
         <script src="js/effects/touch.js"></script>
     </head>
         <div id="startMenu" class="start" role="dialog" aria-modal="true" aria-label="Главное меню" inert>
@@ -95,6 +99,7 @@
                         <span class="mode-check" aria-hidden="true">✓</span>
                     </button>
                 </div>
+                <p class="start-note" id="startNote" role="status" hidden></p>
                 <button class="btn start-continue" id="startContinue" type="button" hidden></button>
             </div>
         </div>
@@ -103,7 +108,22 @@
                 <div class="hdr">
                     <button class="menu-btn" id="tmenu" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="2.6" rx="1.3"></rect><rect x="2.5" y="10.7" width="19" height="2.6" rx="1.3"></rect><rect x="2.5" y="16.4" width="19" height="2.6" rx="1.3"></rect></svg></button>
                     <h1 id="ttl">McUpgrade</h1>
-                    <div class="wallet" id="wbox"><img id="wico" alt="" /><b id="wcoins">0</b></div>
+                    <div class="hdr-tools">
+                        <div class="wallet" id="wbox"><img id="wico" alt="" /><b id="wcoins">0</b></div>
+                        <button class="mail-btn" id="mailOpen" type="button" aria-label="Почта" title="Почта">
+                            <svg class="mail-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                                <path d="m4 8 8 5.5L20 8"></path>
+                            </svg>
+                            <span class="mail-badge" id="mailBadge" hidden>0</span>
+                        </button>
+                        <button class="settings-btn" id="settingsOpen" type="button" aria-label="Настройки" title="Настройки">
+                            <svg class="settings-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
                 <div id="pg1">
                     <div class="rmode" role="tablist" aria-label="Режим">
@@ -253,7 +273,7 @@
                             <li>Остаётся после перезагрузки</li>
                         </ul>
                         <div class="ofr-row" id="ofrBuy">
-                            <span class="ofr-price"><b>3</b><img class="uic" data-item="nblock" alt="" aria-hidden="true" /></span>
+                            <span class="ofr-price"><b id="autoPrice">10 000</b><img src="assets/img/coin.png" alt="" aria-hidden="true" /></span>
                             <button class="ofr-go" id="autobuy" type="button">Купить</button>
                         </div>
                         <div class="ofr-own" id="ofrOwned" hidden>
@@ -270,9 +290,9 @@
                             <h3>Монеты</h3>
                             <div class="row adm-coin-row">
                                 <input id="admCoinAmount" type="number" min="1" step="1" value="1000" aria-label="Сколько монет начислить" />
-                                <button class="btn sm" id="admCoinAdd" type="button">Начислить</button>
                             </div>
                             <div class="adm-actions">
+                                <button class="btn sm" id="admCoinAdd" type="button">Начислить</button>
                                 <button class="btn sm" id="admCoinZero" type="button">Обнулить</button>
                                 <button class="btn sm" id="admCoinInf" type="button" aria-pressed="false">∞ монеты</button>
                             </div>
@@ -298,16 +318,9 @@
                             <button class="btn sm" id="admLuck" type="button">Удача</button>
                             <button class="btn sm" id="admClearInv" type="button">Очистить инвентарь</button>
                             <button class="btn sm" id="admClearChest" type="button">Очистить сундук</button>
-                            <button class="btn sm" id="admReset" type="button">Сбросить прогресс</button>
                         </div>
                         <p class="adm-msg" id="admMsg"></p>
                     </section>
-                </div>
-                <div id="pg6" hidden>
-                    <div class="uhdr">
-                        <h2>Обновление</h2>
-                    </div>
-                    <div class="ulist" id="ulist"></div>
                 </div>
                 <div id="invblock">
                     <div class="ihdr">
@@ -336,11 +349,10 @@
                 <button class="tab" id="t2">Верстак</button>
                 <button class="tab" id="t7">Печь<img class="uic" data-item="furnace" alt="" aria-hidden="true" /></button>
                 <button class="tab" id="t3">Сундук</button>
-                <div class="mnu-line"></div>
-                <button class="tab" id="t5">Обновление</button>
                 <div class="mnu-line" id="mnuadmline" hidden></div>
                 <button class="tab" id="t9" hidden>Читы<img class="uic" data-item="bedrock" alt="" aria-hidden="true" /></button>
                 <button class="btn sm" id="mcx">Закрыть</button>
+                <p class="mnu-disclaimer" role="note">Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</p>
             </div>
         </div>
         <div class="ov" id="ov">
@@ -357,6 +369,80 @@
                 </p>
                 <div class="chlist" id="chlist"></div>
                 <button class="btn sm" data-close>Закрыть</button>
+            </div>
+        </div>
+        <div class="mail-ov" id="mailOv" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+            <div class="mail-box">
+                <div class="mail-head">
+                    <div class="mail-brand">
+                        <span class="mail-emblem" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                                <path d="m4 8 8 5.5L20 8"></path>
+                            </svg>
+                        </span>
+                        <h2 id="mailTitle">Почта</h2>
+                    </div>
+                    <button class="mail-close" id="mailClose" type="button" aria-label="Закрыть почту">×</button>
+                </div>
+                <div class="mail-list" id="mailList"></div>
+                <div class="mail-foot">
+                    <p class="mail-note" id="mailNote"></p>
+                    <button class="btn sm mail-clear" id="mailClear" type="button">Очистить историю</button>
+                </div>
+            </div>
+        </div>
+        <div class="confirm-ov" id="confirmOv" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+            <div class="confirm-box">
+                <h2 class="confirm-title" id="confirmTitle">Подтверждение</h2>
+                <p class="confirm-text" id="confirmText"></p>
+                <div class="confirm-detail" id="confirmDetail" hidden></div>
+                <div class="confirm-actions">
+                    <button class="btn sm" id="confirmCancel" type="button">Отмена</button>
+                    <button class="btn sm confirm-ok" id="confirmOk" type="button">Подтвердить</button>
+                </div>
+            </div>
+        </div>
+        <div class="settings-ov" id="settingsOv" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+            <div class="settings-box">
+                <div class="settings-head">
+                    <div class="settings-brand">
+                        <span class="settings-emblem" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </span>
+                        <h2 id="settingsTitle">Настройки</h2>
+                    </div>
+                    <button class="settings-close" id="settingsClose" type="button" aria-label="Закрыть настройки">×</button>
+                </div>
+                <div class="settings-body">
+                    <div class="settings-row">
+                        <div class="settings-copy"><b>Тема</b></div>
+                        <div class="theme-pick" role="group" aria-label="Выбор темы">
+                            <button class="theme-opt on" type="button" data-theme="dark" aria-pressed="true">Тёмная</button>
+                            <button class="theme-opt" type="button" data-theme="light" aria-pressed="false">Светлая</button>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-copy"><b>Громкость звуков</b></div>
+                        <div class="volume-pick">
+                            <input class="volume-range" id="soundRange" type="range" min="0" max="100" step="5" value="100" aria-label="Громкость звуков" />
+                            <span class="volume-val" id="soundVal">100%</span>
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-copy">
+                            <b>Фоновый снег</b>
+                        </div>
+                        <button class="switch" id="snowSwitch" type="button" role="switch" aria-checked="false" aria-label="Фоновый снег"><i aria-hidden="true"></i></button>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-copy"><b>Сбросить прогресс</b></div>
+                        <button class="btn sm settings-reset" id="settingsReset" type="button">Сбросить</button>
+                    </div>
+                </div>
             </div>
         </div>
         <div id="upd">
@@ -376,12 +462,22 @@
             <img id="ti" />
             <div><b>Достижение получено!</b><span id="tn"></span></div>
         </div>
-        <div class="gob" id="gob">
-            <div class="gui menu">
+        <div class="gob" id="gob" role="dialog" aria-modal="true" aria-labelledby="gotitle">
+            <div class="go-card">
+                <div class="go-emblem" aria-hidden="true">
+                    <span class="go-ring"></span>
+                    <svg class="go-cross" id="gocross" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12M18 6 6 18"></path>
+                    </svg>
+                    <img id="goimg" src="assets/img/deco/chest.png" alt="" />
+                </div>
+                <div class="go-kicker" id="gokicker">РЕСУРСЫ ИСЧЕРПАНЫ</div>
                 <h2 id="gotitle">Игра окончена!</h2>
-                <p class="hint" id="gohint">Предметы и монеты закончились.</p>
-                <button class="btn" id="gotake" type="button" hidden>Забрать из сундука</button>
-                <button class="btn" id="gostart" type="button">Начать заново</button>
+                <p class="go-hint" id="gohint">Предметы и монеты закончились.</p>
+                <div class="go-actions">
+                    <button class="btn go-take" id="gotake" type="button" hidden>Забрать из сундука</button>
+                    <button class="btn go-restart" id="gostart" type="button">Начать заново</button>
+                </div>
             </div>
         </div>
         <div id="appUpdBar" class="app-upd" hidden>
@@ -397,6 +493,7 @@
         <script src="js/core/achievements.js"></script>
         <script src="js/core/save.js"></script>
         <script src="js/core/sound.js"></script>
+        <script src="js/features/confirm.js"></script>
         <script src="js/features/events.js"></script>
         <script src="js/core/cloud.js"></script>
         <script src="js/features/wheel.js"></script>
@@ -407,7 +504,10 @@
         <script src="js/features/economy.js"></script>
         <script src="js/features/offers.js"></script>
         <script src="js/data/updates.js"></script>
+        <script src="js/data/gifts.js"></script>
         <script src="js/features/updates.js"></script>
+        <script src="js/features/mail.js"></script>
+        <script src="js/features/settings.js"></script>
         <script src="js/core/version-check.js"></script>
         <script src="js/ui/menu.js"></script>
         <script src="js/ui/icons.js"></script>

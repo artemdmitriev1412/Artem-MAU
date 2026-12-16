@@ -87,7 +87,7 @@ function fromChest(id, want) {
     chestMsg("Возвращено " + n + "× " + by(id).n + " в инвентарь." + (n < w ? " " + NO_ROOM : ""));
     render();
 }
-function upChest(n, costId, costN) {
+async function upChest(n, costId, costN) {
     if (spinning) return;
     if (chestSL >= MAXC) {
         chestMsg("Сундук уже максимального размера: " + MAXC + " клеток.");
@@ -104,6 +104,14 @@ function upChest(n, costId, costN) {
         snd(220, 0.15, "sawtooth");
         return;
     }
+    const ok = await confirmAction({
+        title: "Подтвердить улучшение?",
+        text: "Улучшить сундук на +" + n + (n === 1 ? " клетку" : " клеток") + "?",
+        detailHtml: confirmItemDetail(costN, costId),
+        confirmLabel: "Улучшить",
+    });
+    if (!ok) return;
+    if (spinning || chestSL >= MAXC || chestSL + n > MAXC || !((inv[costId] || 0) >= costN)) return;
     inv[costId] -= costN;
     if (inv[costId] <= 0) delete inv[costId];
     chestSL += n;

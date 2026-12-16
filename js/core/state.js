@@ -120,9 +120,26 @@ const dayKey = () => {
     );
 };
 let storeOk = true;
-const SAVE_KEY = "mcw2",
-    SLOT_KEY = "mcw2_slots",
-    TABS = ["roulette", "craft", "furnace", "chest", "shop", "offers", "updates", "cheats"];
+const SAVE_BASE = "mcw2",
+    SLOT_KEY = SAVE_BASE + "_slots",
+    MODE_KEY = "mcw_mode",
+    GAME_MODES = ["creative", "hardcore"],
+    TABS = ["roulette", "craft", "furnace", "chest", "shop", "offers", "cheats"];
+let GAME_MODE = "";
+function storedGameMode() {
+    try {
+        const m = localStorage.getItem(MODE_KEY);
+        return GAME_MODES.includes(m) ? m : "";
+    } catch (e) {
+        return "";
+    }
+}
+function currentGameMode() {
+    return GAME_MODES.includes(GAME_MODE) ? GAME_MODE : storedGameMode();
+}
+function modeSaveKey(mode) {
+    return SAVE_BASE + (GAME_MODES.includes(mode) ? "_" + mode : "");
+}
 let pendingSync = false,
     suppressSave = false;
 function resetGameState() {

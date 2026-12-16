@@ -1,7 +1,7 @@
 /* Акция с автокликером. */
 
 /* ===== Акция: автокликер ===== */
-const AUTO_COST = 3;
+const AUTO_COST = 10000;
 function autoMsg(t, bad) {
     const e = $("automsg");
     if (!e) return;
@@ -12,31 +12,48 @@ function renderOffer() {
     const buy = $("ofrBuy"),
         own = $("ofrOwned"),
         b = $("autobuy"),
-        st = $("ofrState");
+        st = $("ofrState"),
+        price = $("autoPrice");
     if (!buy || !own) return;
     buy.hidden = autoOwned;
     own.hidden = !autoOwned;
+    if (price) price.textContent = money(AUTO_COST);
     if (autoOwned) {
         autoMsg("");
         if (st) st.textContent = "Куплено";
         return;
     }
-    const can = (inv.nblock || 0) >= AUTO_COST;
+    const can = coinInf || coins >= AUTO_COST;
     if (b) {
-        b.disabled = !can;
+        b.disabled = !can || spinning;
         b.textContent = "Купить";
     }
-    autoMsg(can ? "" : "Нужно 3 незеритовых блока.", !can);
+    autoMsg(can ? "" : "Нужно " + money(AUTO_COST) + " монет.", !can);
 }
-$("autobuy").onclick = () => {
+$("autobuy").onclick = async () => {
     if (spinning || autoOwned) return;
-    if (!((inv.nblock || 0) >= AUTO_COST)) {
-        autoMsg("Нужно 3 незеритовых блока.", true);
+    if (!(coinInf || coins >= AUTO_COST)) {
+        autoMsg("Нужно " + money(AUTO_COST) + " монет.", true);
         snd(220, 0.15, "sawtooth");
         return;
     }
-    inv.nblock -= AUTO_COST;
-    if (inv.nblock <= 0) delete inv.nblock;
+    if (!coinInf) {
+        const ok = await confirmAction({
+            title: "Подтвердить покупку?",
+            text: "Купить автокликер навсегда?",
+            detailHtml: confirmCoinDetail(AUTO_COST),
+            confirmLabel: "Купить",
+        });
+        if (!ok) return;
+        if (spinning || autoOwned) return;
+        if (coins < AUTO_COST) {
+            autoMsg("Нужно " + money(AUTO_COST) + " монет.", true);
+            snd(220, 0.15, "sawtooth");
+            renderOffer();
+            return;
+        }
+        coins -= AUTO_COST;
+    }
     autoOwned = true;
     autoPaused = true;
     snd(660, 0.1, "square");
@@ -70,6 +87,7 @@ function autoRun() {
     if ($("upd").classList.contains("on") || $("gob").classList.contains("on")) return;
     if ($("startMenu") && $("startMenu").classList.contains("on")) return;
     if ($("ov").classList.contains("on")) return;
+    if (typeof confirmIsOpen === "function" && confirmIsOpen()) return;
     const go = $("go");
     if (!go.disabled) go.click();
 }
