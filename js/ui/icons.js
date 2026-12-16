@@ -7,7 +7,6 @@
     ["t3", "chest"],
     ["t4", "em"],
     ["t10", "nblock"],
-    ["t5", "torch"],
 ].forEach(([id, item]) => {
     const b = $(id),
         it = byAny(item);

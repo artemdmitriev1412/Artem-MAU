@@ -29,6 +29,7 @@ const saleRoll = (id) => {
     const rg = sellRange(id);
     return rg ? rg[0] + Math.floor(Math.random() * (rg[1] - rg[0] + 1)) : sellPrice(id);
 };
+const EXPENSIVE_SHOP_COST = 500;
 let shMode = "buy",
     shQ = "",
     shNote = "";
@@ -105,7 +106,7 @@ function renderShop() {
     else shopMsg("", false);
     shNote = "";
 }
-function shBuy(id, n) {
+function shBuyNow(id, n) {
     if (spinning || by(id).secret) return;
     const price = buyPrice(id),
         can = Math.min(n, room(id), coinInf ? Infinity : Math.floor(coins / price));
@@ -120,6 +121,27 @@ function shBuy(id, n) {
     snd(660, 0.07, "square");
     shNote = "Куплено: " + by(id).n + " ×" + can + " за " + money(price * can) + " " + coinsWord(price * can) + ".";
     render();
+}
+async function shBuy(id, n) {
+    if (spinning || by(id).secret) return;
+    const price = buyPrice(id),
+        can = Math.min(n, room(id), coinInf ? Infinity : Math.floor(coins / price));
+    if (can < 1) {
+        shopMsg(!coinInf && coins < price ? "Не хватает монет." : NO_ROOM, true);
+        snd(220, 0.15, "sawtooth");
+        return;
+    }
+    const total = price * can;
+    if (total >= EXPENSIVE_SHOP_COST) {
+        const ok = await confirmAction({
+            title: "Подтвердить покупку?",
+            text: "Купить «" + by(id).n + "» ×" + can + "?",
+            detailHtml: confirmCoinDetail(total),
+            confirmLabel: "Купить",
+        });
+        if (!ok) return;
+    }
+    shBuyNow(id, n);
 }
 function shSell(id, n) {
     if (spinning) return;

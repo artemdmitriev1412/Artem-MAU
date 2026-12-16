@@ -2,7 +2,7 @@
 
 const APP_VERSION_RAW =
     "https://raw.githubusercontent.com/artemdmitriev1412/Artem-MAU/main/version.json";
-const APP_VERSION_RE = /^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?$/;
+const APP_VERSION_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const APP_VERSION_CHECK_MS = 5 * 60 * 1000;
 const APP_VERSION_TIMEOUT_MS = 4000;
 
@@ -19,8 +19,21 @@ function seenAppVersion() {
     }
 }
 
+function parseAppVersion(v) {
+    const m = String(v || "").match(APP_VERSION_RE);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+}
+
 function appVersionNewer(remote, local) {
-    return String(remote).localeCompare(String(local), "en", { numeric: true }) > 0;
+    const r = parseAppVersion(remote);
+    if (!r) return false;
+    const l = parseAppVersion(local);
+    // Старые датированные версии считаем ниже новой схемы X.Y.Z.
+    if (!l) return true;
+    for (let i = 0; i < 3; i++) {
+        if (r[i] !== l[i]) return r[i] > l[i];
+    }
+    return false;
 }
 
 // Локально (и в предпросмотре) берём version.json с того же адреса,

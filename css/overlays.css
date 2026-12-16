@@ -27,26 +27,251 @@
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 14px;
-    background: rgba(4, 6, 8, 0.82);
-    backdrop-filter: blur(6px);
+    padding: 18px;
+    overflow: auto;
+    background:
+        radial-gradient(60% 55% at 50% 42%, rgba(234, 90, 82, 0.18), transparent 62%),
+        radial-gradient(90% 70% at 50% 110%, rgba(91, 141, 239, 0.08), transparent 70%),
+        rgba(3, 5, 7, 0.86);
+    backdrop-filter: blur(10px);
 }
 .gob.on {
     display: flex;
 }
-.gob .gui {
+.gob.chest {
+    background:
+        radial-gradient(60% 55% at 50% 42%, rgba(242, 201, 107, 0.16), transparent 62%),
+        radial-gradient(90% 70% at 50% 110%, rgba(61, 220, 138, 0.08), transparent 70%),
+        rgba(3, 5, 7, 0.86);
+}
+.go-card {
+    position: relative;
+    width: min(420px, 100%);
+    padding: 26px 22px 22px;
+    overflow: hidden;
     text-align: center;
-    animation: sh 0.4s;
+    border-radius: 26px;
+    background:
+        radial-gradient(120% 70% at 50% 0%, rgba(234, 90, 82, 0.18), transparent 55%),
+        linear-gradient(180deg, rgba(32, 25, 28, 0.98), rgba(13, 13, 16, 0.99));
+    border: 1px solid rgba(234, 90, 82, 0.34);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.6),
+        0 40px 100px -32px #000,
+        0 0 80px -28px rgba(234, 90, 82, 0.55);
+    animation: goIn 0.42s cubic-bezier(0.2, 0.9, 0.2, 1) both;
 }
-.gob h2 {
-    margin: 6px 0 4px;
-    font-size: 25px;
+.gob.chest .go-card {
+    background:
+        radial-gradient(120% 70% at 50% 0%, rgba(242, 201, 107, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(30, 28, 22, 0.98), rgba(14, 14, 13, 0.99));
+    border-color: rgba(242, 201, 107, 0.34);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 0 1px rgba(0, 0, 0, 0.6),
+        0 40px 100px -32px #000,
+        0 0 80px -28px rgba(242, 201, 107, 0.5);
 }
-.gob .btn {
-    margin-top: 18px;
+.go-card::before {
+    content: "";
+    position: absolute;
+    inset: -40% -30% auto;
+    height: 190px;
+    pointer-events: none;
+    background: repeating-linear-gradient(115deg, transparent 0 18px, rgba(255, 255, 255, 0.025) 18px 20px);
+    transform: rotate(-6deg);
+    opacity: 0.7;
 }
-#gob .btn + .btn {
-    margin-top: 10px;
+.go-emblem {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+}
+.go-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(234, 90, 82, 0.42);
+    background: radial-gradient(circle, rgba(234, 90, 82, 0.16), transparent 68%);
+    box-shadow:
+        inset 0 0 24px rgba(234, 90, 82, 0.18),
+        0 0 40px -12px rgba(234, 90, 82, 0.65);
+    animation: goRing 3.4s ease-in-out infinite;
+}
+.gob.chest .go-ring {
+    border-color: rgba(242, 201, 107, 0.45);
+    background: radial-gradient(circle, rgba(242, 201, 107, 0.16), transparent 68%);
+    box-shadow:
+        inset 0 0 24px rgba(242, 201, 107, 0.18),
+        0 0 40px -12px rgba(242, 201, 107, 0.65);
+}
+.go-cross {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: #ff9d95;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 6px 12px rgba(234, 90, 82, 0.55));
+    animation: goFloat 3.2s ease-in-out infinite;
+}
+.go-emblem img {
+    position: relative;
+    z-index: 1;
+    display: none;
+    width: 58px;
+    height: 58px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+    animation: goFloat 3.2s ease-in-out infinite;
+}
+.gob.chest .go-emblem .go-cross {
+    display: none;
+}
+.gob.chest .go-emblem img {
+    display: block;
+}
+.go-kicker {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 4px 11px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ff9d95;
+    background: rgba(234, 90, 82, 0.12);
+    border: 1px solid rgba(234, 90, 82, 0.3);
+    border-radius: 999px;
+}
+.gob.chest .go-kicker {
+    color: #f6d98f;
+    background: rgba(242, 201, 107, 0.1);
+    border-color: rgba(242, 201, 107, 0.3);
+}
+.go-card h2 {
+    position: relative;
+    z-index: 1;
+    margin: 11px 0 6px;
+    font-size: clamp(24px, 7vw, 31px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-transform: none;
+    color: #fff;
+}
+.gob.chest .go-card h2 {
+    font-size: clamp(21px, 6vw, 27px);
+}
+.go-hint {
+    position: relative;
+    z-index: 1;
+    margin: 0 auto;
+    max-width: 320px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c6d0dc;
+}
+.go-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+.go-actions .btn {
+    width: 100%;
+    margin: 0;
+}
+.go-take.btn {
+    color: #241a07;
+    background: linear-gradient(180deg, #ffe39a, #e7b64e);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 12px 24px -12px rgba(242, 201, 107, 0.85);
+}
+.go-take.btn:hover:not(:disabled) {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 16px 28px -12px rgba(242, 201, 107, 0.95);
+}
+.go-restart.btn {
+    padding: 13px 16px;
+    font-size: 14px;
+    color: #ffd6d2;
+    background: linear-gradient(180deg, rgba(234, 90, 82, 0.18), rgba(234, 90, 82, 0.08));
+    border: 1px solid rgba(234, 90, 82, 0.32);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.go-restart.btn:hover:not(:disabled) {
+    color: #fff;
+    border-color: rgba(234, 90, 82, 0.55);
+    background: linear-gradient(180deg, rgba(234, 90, 82, 0.28), rgba(234, 90, 82, 0.14));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 14px 26px -14px rgba(234, 90, 82, 0.7);
+}
+.gob.chest .go-restart.btn {
+    color: #d6e5dc;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    border-color: var(--line);
+}
+.gob.chest .go-restart.btn:hover:not(:disabled) {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+@keyframes goIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes goFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+@keyframes goRing {
+    0%,
+    100% {
+        transform: scale(0.97);
+        opacity: 0.85;
+    }
+    50% {
+        transform: scale(1.03);
+        opacity: 1;
+    }
+}
+@media (max-width: 380px) {
+    .go-card {
+        padding: 22px 16px 18px;
+    }
+    .go-emblem {
+        width: 78px;
+        height: 78px;
+    }
+    .go-emblem img {
+        width: 48px;
+        height: 48px;
+    }
 }
 .menu {
     width: 100%;

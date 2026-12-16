@@ -176,14 +176,6 @@ function admClearChest() {
     admDone("Сундук очищен.");
 }
 
-function admReset() {
-    if (!confirm("Сбросить весь прогресс?")) return;
-    resetGameState();
-    setTab("roulette");
-    admRefresh();
-    admMsg("Прогресс сброшен.");
-}
-
 function ownerInit() {
     const bind = (id, fn) => {
         const e = $(id);
@@ -200,7 +192,6 @@ function ownerInit() {
     bind("admLuck", admLuck);
     bind("admClearInv", admClearInv);
     bind("admClearChest", admClearChest);
-    bind("admReset", admReset);
     $("t9").onclick = () => {
         closeMenu();
         ownerOpen();

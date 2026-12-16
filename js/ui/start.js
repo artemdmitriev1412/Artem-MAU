@@ -1,16 +1,9 @@
 /* Главное меню: панорама, выбор режима и доступ к читам. */
 
-const MODE_KEY = "mcw_mode";
 const MODE_NAMES = { creative: "Творческий", hardcore: "Хардкор" };
-let GAME_MODE = "";
 
 function readGameMode() {
-    try {
-        const m = localStorage.getItem(MODE_KEY);
-        return m === "creative" || m === "hardcore" ? m : "";
-    } catch (e) {
-        return "";
-    }
+    return storedGameMode();
 }
 function modeName(m) {
     return MODE_NAMES[m] || "";
@@ -19,12 +12,60 @@ function setModeBadge(m) {
     const t = $("mnuModeTxt");
     if (t) t.textContent = modeName(m) || "не выбран";
 }
+function startNote(t) {
+    const e = $("startNote");
+    if (!e) return;
+    e.textContent = t || "";
+    e.hidden = !t;
+}
+function worldBusy() {
+    return typeof spinning !== "undefined" && (spinning || clkBusy || fBusy);
+}
+function requestMode(m) {
+    if (m !== GAME_MODE && worldBusy()) {
+        startNote("Дождитесь окончания действия, затем смените мир.");
+        return;
+    }
+    startMenuClose(m);
+}
 function applyGameMode(m) {
-    GAME_MODE = m === "creative" || m === "hardcore" ? m : "";
-    document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
-    document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
-    setModeBadge(GAME_MODE);
-    if (typeof ownerTab === "function") ownerTab(GAME_MODE === "creative");
+    const next = m === "creative" || m === "hardcore" ? m : "";
+    const prev = GAME_MODE;
+    const changed = next !== prev;
+    const firstChoice = !prev && !!next;
+    let reload = false;
+
+    if (changed && next) {
+        if (prev) {
+            // Сначала сохраняем уходящий мир в его собственный слот,
+            // затем загружаем мир выбранного режима.
+            saveWorldFor(prev);
+            if (typeof dbSave === "function") dbSave(true);
+            reload = true;
+        } else if (firstChoice) {
+            // До выбора режима прогресс лежал в общем слоте — отдаём его
+            // первому выбранному режиму, а не копируем в оба мира.
+            reload = !!parseSave(modeSaveKey(next));
+            if (!reload) saveWorldFor(next);
+        }
+        clearLegacySave();
+        saveGameMode(next);
+        GAME_MODE = next;
+        if (typeof cloudUseMode === "function") cloudUseMode(next);
+    }
+
+    suppressSave = true;
+    try {
+        document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
+        document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
+        setModeBadge(GAME_MODE);
+        if (typeof ownerTab === "function") ownerTab(GAME_MODE === "creative");
+        if (reload) loadWorldForMode(next);
+    } finally {
+        suppressSave = false;
+    }
+    if (typeof renderMailButton === "function") renderMailButton();
+    if (changed && next) save();
 }
 function saveGameMode(m) {
     try {
@@ -45,6 +86,7 @@ function startMenuOpen() {
         cont.hidden = !saved;
         if (saved) cont.textContent = "Продолжить";
     }
+    startNote("");
     el.classList.add("on");
     el.inert = false;
     document.body.classList.add("lock");
@@ -63,10 +105,7 @@ function startMenuClose(m) {
     document.body.classList.remove("lock");
     const wrap = document.querySelector(".wrap");
     if (wrap) wrap.inert = false;
-    if (m) {
-        saveGameMode(m);
-        applyGameMode(m);
-    }
+    if (m) applyGameMode(m);
     if (typeof showUpd === "function") showUpd();
     if (typeof checkGameOver === "function") checkGameOver();
     if (typeof renderAppUpdate === "function") renderAppUpdate();
@@ -79,7 +118,7 @@ function initStartMenu() {
             const m = card.dataset.mode;
             if (m !== "creative" && m !== "hardcore") return;
             if (typeof snd === "function") snd(m === "creative" ? 560 : 330, 0.08, "square");
-            startMenuClose(m);
+            requestMode(m);
         });
     });
     const cont = $("startContinue");
@@ -88,7 +127,7 @@ function initStartMenu() {
             const m = readGameMode();
             if (!m) return;
             if (typeof snd === "function") snd(560, 0.08, "square");
-            startMenuClose(m);
+            requestMode(m);
         });
     }
     const sw = $("mnuModeSwitch");
