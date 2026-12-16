@@ -909,40 +909,75 @@ body.theme-light .gob.chest .go-restart.btn:hover:not(:disabled) {
 
 /* ---------- стартовое меню ---------- */
 body.theme-light .start {
-    background: #d7eee3;
+    background: #bfe7f7;
     color: var(--ink);
 }
+
+/* Дневная панорама: светлое небо, солнце, мягкие облака и
+   слоистые горы с более насыщенными передними склонами. */
 body.theme-light .pano-sky {
     background:
-        radial-gradient(100% 78% at 50% 14%, rgba(255, 255, 255, 0.65), transparent 62%),
-        linear-gradient(180deg, #d8f0fa 0%, #c7e9f4 35%, #b7e1d5 65%, #a7d7c2 100%);
+        radial-gradient(46% 26% at 18% 24%, rgba(255, 255, 255, 0.72), transparent 72%),
+        radial-gradient(38% 22% at 82% 33%, rgba(255, 255, 255, 0.5), transparent 72%),
+        linear-gradient(180deg, #b8e4fa 0%, #d7f2fd 32%, #eefbff 58%, #d8f2e6 78%, #b6e2d4 100%);
+}
+body.theme-light .pano-sky::before,
+body.theme-light .pano-sky::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 34% 48% at 28% 62%, rgba(255, 255, 255, 0.92), transparent 100%),
+        radial-gradient(ellipse 30% 42% at 50% 44%, rgba(255, 255, 255, 0.9), transparent 100%),
+        radial-gradient(ellipse 28% 38% at 72% 64%, rgba(255, 255, 255, 0.85), transparent 100%);
+    filter: blur(1px);
+}
+body.theme-light .pano-sky::before {
+    left: 2%;
+    top: 8%;
+    width: 38%;
+    height: 15%;
+    opacity: 0.85;
+}
+body.theme-light .pano-sky::after {
+    right: 2%;
+    top: 21%;
+    width: 34%;
+    height: 13%;
+    opacity: 0.62;
 }
 body.theme-light .pano-stars {
-    opacity: 0.18;
+    display: none;
 }
 body.theme-light .pano-glow {
-    background: radial-gradient(50% 64% at 50% 30%, rgba(255, 255, 255, 0.68), transparent 72%);
+    inset: 0 -8% auto;
+    height: 58%;
+    background:
+        radial-gradient(circle 38px at 76% 24%, #fffbe3 0 53%, #ffefad 56% 68%, rgba(255, 231, 145, 0.35) 88%, transparent 100%),
+        radial-gradient(circle 132px at 76% 24%, rgba(255, 240, 170, 0.42), transparent 72%),
+        radial-gradient(52% 58% at 44% 24%, rgba(255, 255, 255, 0.4), transparent 75%);
+    filter: blur(1px);
 }
 body.theme-light .pano-mountains.back {
-    background: linear-gradient(180deg, #8cc8b1 0%, #74b59e 100%);
-    opacity: 0.82;
+    background: linear-gradient(180deg, #86cec8 0%, #63b3b0 48%, #4b9c9e 100%);
+    opacity: 1;
 }
 body.theme-light .pano-mountains.front {
-    background: linear-gradient(180deg, #6eb399 0%, #4f957e 69.2%, #4f957e 100%);
+    background: linear-gradient(180deg, #68c08d 0%, #3d9c71 42%, #247858 70%, #3a8e6d 100%);
     opacity: 1;
 }
 body.theme-light .pano-cube {
-    filter: drop-shadow(0 20px 24px rgba(30, 70, 55, 0.32));
+    filter: drop-shadow(0 18px 22px rgba(24, 72, 62, 0.28));
 }
 body.theme-light .pano-item {
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6)) drop-shadow(0 12px 16px rgba(30, 70, 55, 0.38));
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7)) drop-shadow(0 10px 14px rgba(24, 70, 55, 0.3));
 }
 body.theme-light .pano-ground {
     background-image:
-        linear-gradient(180deg, rgba(79, 149, 126, 0) 0%, rgba(79, 149, 126, 0.09) 52%, rgba(79, 149, 126, 0.16) 100%),
+        linear-gradient(180deg, rgba(47, 128, 96, 0) 0%, rgba(47, 128, 96, 0.08) 52%, rgba(30, 105, 78, 0.16) 100%),
         url("../assets/img/dirt.png");
-    opacity: 0.13;
-    filter: brightness(1.02) saturate(0.65);
+    opacity: 0.1;
+    filter: brightness(1.2) saturate(0.55);
 }
 body.theme-light .pano-ground::before {
     background-image:
@@ -950,84 +985,232 @@ body.theme-light .pano-ground::before {
         linear-gradient(90deg, rgba(21, 150, 90, 0.12) 1px, transparent 1px);
 }
 body.theme-light .pano-fog {
-    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.16) 48%, rgba(240, 255, 250, 0.04) 80%, transparent 100%);
+    height: 34%;
+    background: linear-gradient(180deg, transparent 0%, rgba(244, 255, 250, 0.1) 46%, rgba(224, 247, 238, 0.52) 100%);
 }
 body.theme-light .pano-vignette {
-    background: radial-gradient(120% 100% at 50% 42%, transparent 52%, rgba(70, 120, 105, 0.14) 78%, rgba(45, 95, 80, 0.24) 100%);
+    background: radial-gradient(120% 100% at 50% 42%, transparent 56%, rgba(32, 88, 80, 0.08) 80%, rgba(20, 68, 62, 0.2) 100%);
+}
+
+/* Заголовок: тёмная лесная надпись с белой обводкой — хорошо
+   читается и на светлом небе, и на зелёных склонах. */
+body.theme-light .start-brand {
+    filter: drop-shadow(0 10px 14px rgba(17, 70, 52, 0.16));
 }
 body.theme-light .start-title {
-    color: #f8fffc;
+    color: #123f30;
     text-shadow:
-        -1.5px 0 0 #1b5a40,
-        1.5px 0 0 #1b5a40,
-        0 -1.5px 0 #1b5a40,
-        0 4px 0 #2d7a5b,
-        0 8px 0 #1b5a40,
-        0 12px 24px rgba(20, 60, 45, 0.35),
-        0 0 40px rgba(255, 255, 255, 0.5);
+        0 1px 0 #fff,
+        1px 1px 0 #fff,
+        -1px 1px 0 #fff,
+        0 -1px 0 #fff,
+        2px 0 0 #fff,
+        -2px 0 0 #fff,
+        0 2px 0 #fff,
+        0 5px 0 rgba(255, 255, 255, 0.9),
+        0 8px 0 rgba(15, 63, 45, 0.18),
+        0 14px 24px rgba(17, 65, 48, 0.24);
 }
 body.theme-light .start-title span {
-    color: #59eda0;
+    color: #0a8f58;
+}
+
+/* Карточки режимов: светлые панели с цветной полосой и мягкой
+   подсветкой выбранного режима. */
+body.theme-light .start-modes {
+    gap: 16px;
 }
 body.theme-light .mode-card {
-    background: linear-gradient(180deg, #ffffff 0%, #f0f6f9 100%);
-    border-color: var(--line);
+    padding: 18px 18px 17px 22px;
+    background: linear-gradient(155deg, #ffffff 0%, #f4fbf7 56%, #e8f6ee 100%);
+    border: 1.5px solid rgba(18, 124, 84, 0.22);
+    border-radius: 20px;
     box-shadow:
         inset 0 1px 0 #fff,
-        0 20px 44px -28px rgba(20, 60, 45, 0.35);
+        0 3px 0 rgba(255, 255, 255, 0.7),
+        0 20px 34px -20px rgba(13, 71, 48, 0.42);
+}
+body.theme-light .mode-card::before {
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.5), rgba(21, 150, 90, 0.08));
+}
+body.theme-light .mode-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, #42cb8b 0%, #15965a 60%, #0d7446 100%);
+    pointer-events: none;
+}
+body.theme-light .mode-card.hardcore {
+    background: linear-gradient(155deg, #ffffff 0%, #fff7f6 56%, #fdecea 100%);
+    border-color: rgba(207, 64, 56, 0.24);
+}
+body.theme-light .mode-card.hardcore::before {
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.5), rgba(207, 64, 56, 0.08));
+}
+body.theme-light .mode-card.hardcore::after {
+    background: linear-gradient(180deg, #f27c72 0%, #cf4038 60%, #a52e27 100%);
 }
 body.theme-light .mode-card:hover {
-    border-color: rgba(21, 150, 90, 0.45);
+    border-color: rgba(21, 150, 90, 0.58);
     box-shadow:
         inset 0 1px 0 #fff,
-        0 24px 48px -28px rgba(20, 60, 45, 0.4),
-        0 0 30px -14px rgba(21, 150, 90, 0.35);
+        0 4px 0 rgba(255, 255, 255, 0.75),
+        0 24px 36px -20px rgba(13, 71, 48, 0.48),
+        0 0 28px -12px rgba(21, 150, 90, 0.32);
 }
 body.theme-light .mode-card.hardcore:hover {
-    border-color: rgba(207, 64, 56, 0.45);
+    border-color: rgba(207, 64, 56, 0.58);
     box-shadow:
         inset 0 1px 0 #fff,
-        0 24px 48px -28px rgba(20, 60, 45, 0.4),
-        0 0 30px -14px rgba(207, 64, 56, 0.3);
+        0 4px 0 rgba(255, 255, 255, 0.75),
+        0 24px 36px -20px rgba(80, 30, 26, 0.36),
+        0 0 28px -12px rgba(207, 64, 56, 0.3);
 }
 body.theme-light .mode-card.sel {
-    border-color: rgba(21, 150, 90, 0.62);
+    background: linear-gradient(155deg, #ffffff 0%, #e9faf1 56%, #d8f3e5 100%);
+    border-color: #15965a;
     box-shadow:
         inset 0 1px 0 #fff,
-        0 0 0 3px rgba(21, 150, 90, 0.12),
-        0 24px 48px -28px rgba(20, 60, 45, 0.4);
+        0 0 0 3px rgba(21, 150, 90, 0.16),
+        0 22px 34px -20px rgba(13, 71, 48, 0.5);
+}
+body.theme-light .mode-card.sel::before {
+    opacity: 1;
 }
 body.theme-light .mode-card.hardcore.sel {
-    border-color: rgba(207, 64, 56, 0.62);
+    background: linear-gradient(155deg, #ffffff 0%, #fff0ee 56%, #fce1de 100%);
+    border-color: #cf4038;
     box-shadow:
         inset 0 1px 0 #fff,
-        0 0 0 3px rgba(207, 64, 56, 0.12),
-        0 24px 48px -28px rgba(20, 60, 45, 0.4);
+        0 0 0 3px rgba(207, 64, 56, 0.16),
+        0 22px 34px -20px rgba(80, 30, 26, 0.36);
 }
 body.theme-light .mode-ic {
-    background: rgba(26, 43, 60, 0.05);
-    border-color: var(--line-2);
-    box-shadow: inset 0 1px 0 #fff;
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #e2f8ec 0%, #c6eedb 100%);
+    border-color: rgba(18, 124, 84, 0.24);
+    box-shadow:
+        inset 0 1px 0 #fff,
+        0 6px 12px -8px rgba(13, 80, 55, 0.42);
+}
+body.theme-light .mode-card.hardcore .mode-ic {
+    background: linear-gradient(145deg, #ffebe9 0%, #f9d2ce 100%);
+    border-color: rgba(190, 55, 48, 0.24);
+    box-shadow:
+        inset 0 1px 0 #fff,
+        0 6px 12px -8px rgba(110, 35, 30, 0.38);
 }
 body.theme-light .mode-ic img {
-    filter: drop-shadow(0 3px 4px rgba(20, 40, 30, 0.28));
+    filter: drop-shadow(0 3px 4px rgba(20, 40, 30, 0.25));
+}
+body.theme-light .mode-copy {
+    gap: 6px;
 }
 body.theme-light .mode-copy b {
-    color: var(--ink);
+    font-size: 17px;
+    color: #10291f;
 }
 body.theme-light .mode-copy small {
-    color: #0e7c47;
+    align-self: flex-start;
+    padding: 3px 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
+    color: #0b6e45;
+    background: rgba(21, 150, 90, 0.13);
+    border: 1px solid rgba(21, 150, 90, 0.2);
+    border-radius: 999px;
 }
 body.theme-light .mode-card.hardcore .mode-copy small {
-    color: #b3382f;
+    color: #ab332c;
+    background: rgba(207, 64, 56, 0.11);
+    border-color: rgba(207, 64, 56, 0.2);
+}
+body.theme-light .mode-check {
+    background: #15965a;
+    box-shadow: 0 2px 8px rgba(14, 105, 64, 0.4);
+}
+body.theme-light .mode-card.hardcore .mode-check {
+    background: #cf4038;
+    box-shadow: 0 2px 8px rgba(150, 40, 34, 0.38);
 }
 body.theme-light .start-note {
-    color: #b3382f;
+    color: #a52e27;
 }
+body.theme-light .start-continue.btn {
+    color: #fff;
+    background: linear-gradient(180deg, #2bc07b 0%, #15965a 58%, #0d7d4b 100%);
+    border-color: #0b6d43;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 4px 0 #0a5c39,
+        0 18px 26px -14px rgba(10, 86, 54, 0.55);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+}
+body.theme-light .start-continue.btn:hover:not(:disabled) {
+    color: #fff;
+    background: linear-gradient(180deg, #38cf8a 0%, #18a362 58%, #0f8852 100%);
+    border-color: #0c7547;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 6px 0 #0a5c39,
+        0 20px 28px -14px rgba(10, 86, 54, 0.55);
+}
+body.theme-light .start-continue.btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 2px 0 #0a5c39,
+        0 12px 18px -14px rgba(10, 86, 54, 0.5);
+}
+
 @media (max-width: 640px) {
+    body.theme-light .pano-glow {
+        background:
+            radial-gradient(circle 26px at 78% 24%, #fffbe3 0 53%, #ffefad 56% 68%, rgba(255, 231, 145, 0.32) 88%, transparent 100%),
+            radial-gradient(circle 92px at 78% 24%, rgba(255, 240, 170, 0.38), transparent 72%),
+            radial-gradient(52% 58% at 44% 22%, rgba(255, 255, 255, 0.34), transparent 75%);
+    }
+    body.theme-light .pano-sky::before {
+        left: -6%;
+        top: 7%;
+        width: 62%;
+        height: 12%;
+    }
+    body.theme-light .pano-sky::after {
+        right: -8%;
+        top: 20%;
+        width: 54%;
+        height: 10%;
+        opacity: 0.5;
+    }
     body.theme-light .pano-mountains.back {
-        background: linear-gradient(180deg, #7ebca6 0%, #74b59e 32%, #8cc8b3 62%, #a7d7c2 100%);
+        background: linear-gradient(180deg, #78c5bd 0%, #55aaa2 28%, #48a07a 55%, #7ac3a2 78%, #c2e8d7 100%);
         opacity: 1;
+    }
+    body.theme-light .mode-card {
+        padding: 15px 14px 15px 18px;
+        border-radius: 18px;
+    }
+    body.theme-light .mode-ic {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+    }
+    body.theme-light .mode-copy {
+        gap: 5px;
+    }
+    body.theme-light .mode-copy b {
+        font-size: 16px;
+    }
+    body.theme-light .mode-copy small {
+        padding: 2px 7px;
+        font-size: 9px;
     }
 }
 @media (max-width: 520px) {
