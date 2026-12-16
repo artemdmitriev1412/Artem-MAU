@@ -613,6 +613,30 @@
         width: 100%;
         font-size: clamp(27px, 9.5vw, 50px);
     }
+    .pano-mountains.back {
+        bottom: 0;
+        height: 93%;
+        background: linear-gradient(180deg, #1b4d3a 0%, #0a1c14 66.7%, #071710 100%);
+        clip-path: polygon(
+            0 62.2%,
+            7% 48.7%,
+            13% 54.2%,
+            20% 39.5%,
+            27% 50.2%,
+            35% 34.2%,
+            43% 46.2%,
+            51% 30.2%,
+            59% 44.2%,
+            67% 36.9%,
+            74% 48.7%,
+            82% 32.8%,
+            90% 47.5%,
+            96% 40.8%,
+            100% 55.5%,
+            100% 100%,
+            0 100%
+        );
+    }
     .pano-mountains.front {
         display: none;
     }

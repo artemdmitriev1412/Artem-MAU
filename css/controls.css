@@ -201,14 +201,15 @@ button.slot:disabled {
     z-index: 1;
 }
 .inv .n {
-    font-size: clamp(8px, 1.9vw, 10px);
+    font-size: clamp(9px, 2.2vw, 11px);
+    font-weight: 800;
     right: 2px;
     bottom: 1px;
     line-height: 1;
 }
 @media (max-width: 520px) {
     .inv .n {
-        font-size: 8px;
+        font-size: 9px;
         right: 1px;
         bottom: 0;
         text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
@@ -216,7 +217,7 @@ button.slot:disabled {
 }
 @media (max-width: 380px) {
     .inv .n {
-        font-size: 7px;
+        font-size: 8.5px;
     }
 }
 .q {

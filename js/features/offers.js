@@ -37,15 +37,15 @@ $("autobuy").onclick = async () => {
         snd(220, 0.15, "sawtooth");
         return;
     }
+    const ok = await confirmAction({
+        title: "Подтвердить покупку?",
+        text: "Купить автокликер навсегда?",
+        detailHtml: confirmCoinDetail(AUTO_COST),
+        confirmLabel: "Купить",
+    });
+    if (!ok) return;
+    if (spinning || autoOwned) return;
     if (!coinInf) {
-        const ok = await confirmAction({
-            title: "Подтвердить покупку?",
-            text: "Купить автокликер навсегда?",
-            detailHtml: confirmCoinDetail(AUTO_COST),
-            confirmLabel: "Купить",
-        });
-        if (!ok) return;
-        if (spinning || autoOwned) return;
         if (coins < AUTO_COST) {
             autoMsg("Нужно " + money(AUTO_COST) + " монет.", true);
             snd(220, 0.15, "sawtooth");

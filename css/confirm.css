@@ -3,11 +3,13 @@
 .confirm-ov {
     position: fixed;
     inset: 0;
-    z-index: 80;
+    z-index: 200;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 14px;
+    overflow: auto;
+    overscroll-behavior: contain;
     background: rgba(3, 5, 7, 0.78);
     backdrop-filter: blur(10px);
     opacity: 0;
@@ -22,6 +24,8 @@
 }
 .confirm-box {
     width: min(360px, 100%);
+    max-height: calc(100dvh - 28px);
+    overflow: auto;
     padding: 20px 18px 16px;
     text-align: center;
     border-radius: 20px;
@@ -114,9 +118,11 @@
 }
 @media (max-width: 420px) {
     .confirm-ov {
-        padding: 10px;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px))
+            calc(10px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
     }
     .confirm-box {
+        max-height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
         padding: 18px 14px 14px;
         border-radius: 18px;
     }

@@ -132,7 +132,7 @@ async function shBuy(id, n) {
         return;
     }
     const total = price * can;
-    if (!coinInf && total >= EXPENSIVE_SHOP_COST) {
+    if (total >= EXPENSIVE_SHOP_COST) {
         const ok = await confirmAction({
             title: "Подтвердить покупку?",
             text: "Купить «" + by(id).n + "» ×" + can + "?",
