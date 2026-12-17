@@ -66,6 +66,10 @@
         radial-gradient(58% 64% at 44% 24%, rgba(80, 220, 170, 0.14), transparent 75%);
     filter: blur(1px);
 }
+.pano-mountains,
+.pano-ground {
+    display: none;
+}
 .pano-mountains {
     position: absolute;
     left: -12%;
