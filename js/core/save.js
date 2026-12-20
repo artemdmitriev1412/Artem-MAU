@@ -3,7 +3,7 @@
 function readSave() {
     const parse = (key) => {
         try {
-            const v = JSON.parse(localStorage.getItem(key) || "null");
+            const v = JSON.parse(storage.getItem(key) || "null");
             return v && typeof v === "object" ? v : null;
         } catch (e) {
             return null;
@@ -90,7 +90,7 @@ function loadStore() {
     applySave(readSave());
     if (!CATALOG_ONLY) {
         try {
-            localStorage.removeItem(SLOT_KEY);
+            storage.removeItem(SLOT_KEY);
         } catch (e) {}
     }
 }
@@ -98,7 +98,7 @@ function save(d) {
     if (CATALOG_ONLY || suppressSave) return;
     const data = { inv: d || inv, bet, tgt, got, chest, csl: chestSL, coins, cinf: coinInf ? 1 : 0, auto: autoOwned ? 1 : 0, ap: autoPaused ? 1 : 0, ff: fFuel, heat: fHeat, cd: clkDay, cu: clkUsed, cl: clkLuck, ci: clkInf ? 1 : 0, rm: rMode, tb: tab, ts: Date.now() };
     try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+        storage.setItem(SAVE_KEY, JSON.stringify(data));
     } catch (e) {
         storeOk = false;
     }
@@ -146,9 +146,12 @@ setInterval(() => {
         syncFromAdmin();
     }
 }, 1500);
-loadStore();
-if (clkDay !== dayKey()) {
-    clkDay = dayKey();
-    clkUsed = 0;
+function finishLoadStore() {
+    loadStore();
+    if (clkDay !== dayKey()) {
+        clkDay = dayKey();
+        clkUsed = 0;
+    }
+    for (const k in inv) got[k] = 1;
 }
-for (const k in inv) got[k] = 1;
+storage.whenReady(finishLoadStore);

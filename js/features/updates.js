@@ -56,7 +56,7 @@ function showUpd(force) {
     if (!u) return;
     let seen = null;
     try {
-        seen = localStorage.getItem("mcw_upd");
+        seen = storage.getItem("mcw_upd");
     } catch (e) {}
     if (!force && seen === updSeenKey()) return;
     $("uv").textContent = "ОБНОВЛЕНИЕ " + u.v;
@@ -91,7 +91,7 @@ function showUpd(force) {
 function hideUpd() {
     $("upd").classList.remove("on");
     try {
-        localStorage.setItem("mcw_upd", updSeenKey());
+        storage.setItem("mcw_upd", updSeenKey());
     } catch (e) {}
     window.dispatchEvent(new CustomEvent("mcw:update-seen"));
     checkGameOver();

@@ -12,7 +12,7 @@ let versionCheckBusy = false;
 
 function seenAppVersion() {
     try {
-        const raw = localStorage.getItem("mcw_upd") || "";
+        const raw = storage.getItem("mcw_upd") || "";
         return raw.split("|")[0];
     } catch (e) {
         return "";
@@ -100,6 +100,7 @@ async function checkAppUpdate(options) {
     const force = !!(options && options.force);
 
     if (typeof CATALOG_ONLY !== "undefined" && CATALOG_ONLY) return;
+    await storage.whenReady();
     if (!navigator.onLine) {
         pendingAppVersion = "";
         hideAppUpdate();
@@ -226,12 +227,12 @@ async function resetAppCache() {
     }
 
     try {
-        if (typeof dbSave === "function") {
-            await Promise.race([
-                dbSave(true),
-                new Promise((resolve) => setTimeout(resolve, 1500)),
-            ]);
-        }
+        const tasks = [storage.flush()];
+        if (typeof dbSave === "function") tasks.push(dbSave(true));
+        await Promise.race([
+            Promise.all(tasks),
+            new Promise((resolve) => setTimeout(resolve, 1500)),
+        ]);
     } catch (e) {}
 
     // Сначала пробуем активировать уже установленную новую версию:
@@ -240,7 +241,7 @@ async function resetAppCache() {
     const updated = await prepareServiceWorkerUpdate(8000);
 
     if (!updated) {
-        // Удаляем только Cache Storage. localStorage (прогресс игры) не трогаем.
+        // Удаляем только Cache Storage. Данные игры (прогресс) не трогаем.
         try {
             if (typeof caches !== "undefined" && caches.keys) {
                 const keys = await caches.keys();

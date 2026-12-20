@@ -8,9 +8,7 @@ function dbSave(now) {
     dt = setTimeout(w, 2000);
 }
 if (typeof claude === "undefined" || !claude) {
-    try {
-        EV = JSON.parse(localStorage.getItem("mcw_ev") || "[]");
-    } catch (e) {}
+    storage.whenReady(reloadEvents);
 }
 (async () => {
     try {

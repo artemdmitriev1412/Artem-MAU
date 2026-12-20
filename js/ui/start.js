@@ -6,7 +6,7 @@ let GAME_MODE = "";
 
 function readGameMode() {
     try {
-        const m = localStorage.getItem(MODE_KEY);
+        const m = storage.getItem(MODE_KEY);
         return m === "creative" || m === "hardcore" ? m : "";
     } catch (e) {
         return "";
@@ -28,7 +28,7 @@ function applyGameMode(m) {
 }
 function saveGameMode(m) {
     try {
-        localStorage.setItem(MODE_KEY, m);
+        storage.setItem(MODE_KEY, m);
     } catch (e) {}
 }
 function startMenuOpen() {
@@ -100,11 +100,13 @@ function initStartMenu() {
     }
 }
 
-GAME_MODE = readGameMode();
-document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
-document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
 initStartMenu();
-setModeBadge(GAME_MODE);
-// Главное меню показываем только при первом запуске, когда режим ещё не выбран.
-// Иначе после обновления страницы сразу возвращаемся на последнюю вкладку.
-if ((typeof CATALOG_ONLY === "undefined" || !CATALOG_ONLY) && !readGameMode()) startMenuOpen();
+storage.whenReady(() => {
+    GAME_MODE = readGameMode();
+    document.body.classList.toggle("mode-creative", GAME_MODE === "creative");
+    document.body.classList.toggle("mode-hardcore", GAME_MODE === "hardcore");
+    setModeBadge(GAME_MODE);
+    // Главное меню показываем только при первом запуске, когда режим ещё не выбран.
+    // Иначе после обновления страницы сразу возвращаемся на последнюю вкладку.
+    if ((typeof CATALOG_ONLY === "undefined" || !CATALOG_ONLY) && !readGameMode()) startMenuOpen();
+});
