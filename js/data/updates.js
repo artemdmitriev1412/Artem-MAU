@@ -11,7 +11,7 @@ MAJOR — несовместимые изменения, MINOR — новые в
          const UPDATES = [
              {
                  v: "1.1.0",
-                 date: "22 декабря 2026",
+                 date: "23 декабря 2026",
                  title: "Оригинальные текстуры и обновлённая почта",
                  icons: ["em", "dsword", "chest", "bedrock"],
                  items: [
