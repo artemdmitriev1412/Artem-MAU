@@ -45,6 +45,9 @@ body {
     line-height: 1.45;
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 body.lock {
     overflow: hidden;
@@ -187,7 +190,6 @@ h1 {
     width: 18px;
     height: 18px;
     display: block;
-    image-rendering: pixelated;
 }
 h2 {
     margin: 16px 0 8px;

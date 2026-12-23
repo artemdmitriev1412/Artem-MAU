@@ -1,7 +1,7 @@
 {
   "name": "McUpgrade",
   "short_name": "McUpgrade",
-  "description": "Браузерный кликер, крафт и колесо фортуны в стиле Майнкрафт",
+  "description": "Браузерный кликер с крафтом, печью и розыгрышем предметов на колесе",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

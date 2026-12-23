@@ -7,7 +7,7 @@ function settingsState() {
     if (settingsCache) return settingsCache;
     let raw = null;
     try {
-        raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+        raw = JSON.parse(gameStorage.getItem(SETTINGS_KEY) || "null");
     } catch (e) {}
     const rawVolume = raw && raw.volume != null ? Number(raw.volume) : NaN;
     settingsCache = {
@@ -20,7 +20,7 @@ function settingsState() {
 function saveSettings() {
     if (!settingsCache) return;
     try {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settingsCache));
+        gameStorage.setItem(SETTINGS_KEY, JSON.stringify(settingsCache));
     } catch (e) {}
 }
 function applyTheme() {

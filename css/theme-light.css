@@ -656,10 +656,6 @@ body.theme-light .settings-reset.btn.sm:hover:not(:disabled) {
     background: #ffe9e6;
     border-color: rgba(179, 56, 47, 0.48);
 }
-body.theme-light .mnu-disclaimer {
-    color: var(--muted);
-    border-top-color: var(--line-2);
-}
 body.theme-light .switch {
     background: rgba(26, 43, 60, 0.14);
     border-color: var(--line);
@@ -1090,8 +1086,8 @@ body.theme-light .mode-card.hardcore.sel {
         0 22px 34px -20px rgba(80, 30, 26, 0.36);
 }
 body.theme-light .mode-ic {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 56px;
     border-radius: 15px;
     background: linear-gradient(145deg, #e2f8ec 0%, #c6eedb 100%);
     border-color: rgba(18, 124, 84, 0.24);
@@ -1199,8 +1195,8 @@ body.theme-light .start-continue.btn:active:not(:disabled) {
         border-radius: 18px;
     }
     body.theme-light .mode-ic {
-        width: 46px;
-        height: 46px;
+        width: 48px;
+        height: 48px;
         border-radius: 13px;
     }
     body.theme-light .mode-copy {

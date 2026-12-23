@@ -227,7 +227,7 @@ $("clkgo").onclick = () => {
         return;
     }
     clkBusy = true;
-    clkNote = "Генератор крутит...";
+    clkNote = "Генератор работает...";
     clkMood = "";
     $("clkmsg").className = "clk-msg";
     $("clkmsg").textContent = clkNote;

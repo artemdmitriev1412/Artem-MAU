@@ -65,7 +65,7 @@ const ITEMS = [
     { id: "ssword", n: "Каменный меч", v: 6, c: 1 },
     { id: "isword", n: "Железный меч", v: 22.5, c: 1 },
     { id: "dsword", n: "Алмазный меч", v: 85, c: 1 },
-    /* --- блоки из металлов: только предметы, которые есть в Minecraft --- */
+    /* --- блоки из металлов --- */
     { id: "nblock", n: "Незеритовый блок", v: 3825, c: 1, s: 910 },
     { id: "bedrock", n: "Бедрок", v: 100000, smin: 100000, smax: 110000, nw: 1, secret: 1 },
 ];
@@ -92,7 +92,7 @@ const sellRange = (id) => {
     const it = by(id);
     return it && it.smin != null && it.smax != null ? [it.smin, it.smax] : null;
 };
-/* фон — затемнённая земля, как в Minecraft */
+/* фон — затемнённая земля */
 document.body.style.backgroundImage = `radial-gradient(1100px 620px at 50% -12%, rgba(61,220,138,.10), transparent 62%), radial-gradient(900px 520px at 50% 112%, rgba(242,201,107,.07), transparent 62%), linear-gradient(#080b0eeb, #060809f7), url(${dirtTile})`;
 document.body.style.backgroundSize = "auto, auto, auto, 128px";
 document.body.style.backgroundAttachment = "fixed, fixed, fixed, fixed";

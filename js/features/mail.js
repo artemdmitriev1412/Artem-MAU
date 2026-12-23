@@ -1,6 +1,7 @@
 /* Почта: обновления и подарки. */
 
 const MAIL_STATE_KEY = "mcw_mail";
+const MAIL_KEEP_MS = 3 * 24 * 60 * 60 * 1000;
 let mailCache = null,
     mailFlash = "",
     mailFlashBad = false;
@@ -48,19 +49,25 @@ function mailState() {
     if (mailCache) return mailCache;
     let st = null;
     try {
-        st = JSON.parse(localStorage.getItem(MAIL_STATE_KEY) || "null");
+        st = JSON.parse(gameStorage.getItem(MAIL_STATE_KEY) || "null");
     } catch (e) {}
     if (!st || typeof st !== "object") st = {};
     const norm = (v) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === "string"))] : []);
     const fresh = !Array.isArray(st.read) && !Array.isArray(st.cleared) && !Array.isArray(st.claimed);
-    st = { read: norm(st.read), cleared: norm(st.cleared), claimed: norm(st.claimed) };
+    st = {
+        read: norm(st.read),
+        cleared: norm(st.cleared),
+        claimed: norm(st.claimed),
+    };
     if (fresh) {
         // Старые обновления не считаем новыми: непрочитанным остаётся только последнее.
         const updates = mailUpdateList();
         st.read = updates.slice(1).map((u) => u.id);
         try {
-            const seen = localStorage.getItem("mcw_upd") || "";
-            if (updates[0] && seen.split("|")[0] === updates[0].v) st.read.push(updates[0].id);
+            const seen = gameStorage.getItem("mcw_upd") || "";
+            if (updates[0] && seen.split("|")[0] === updates[0].v) {
+                st.read.push(updates[0].id);
+            }
         } catch (e) {}
     }
     mailCache = st;
@@ -69,12 +76,59 @@ function mailState() {
 function saveMailState() {
     if (!mailCache) return;
     try {
-        localStorage.setItem(MAIL_STATE_KEY, JSON.stringify(mailCache));
+        gameStorage.setItem(MAIL_STATE_KEY, JSON.stringify(mailCache));
     } catch (e) {}
+}
+const MAIL_MONTHS = {
+    "января": 0, "февраля": 1, "марта": 2, "апреля": 3,
+    "мая": 4, "июня": 5, "июля": 6, "августа": 7,
+    "сентября": 8, "октября": 9, "ноября": 10, "декабря": 11,
+};
+function mailDateAt(s) {
+    if (!s) return 0;
+    const text = String(s).trim();
+    const ru = text.match(/^(\d{1,2})\s+([а-яё]+)\s+(\d{4})$/i);
+    if (ru) {
+        const month = MAIL_MONTHS[ru[2].toLowerCase()];
+        if (month != null) {
+            const d = new Date(+ru[3], month, +ru[1]);
+            if (d.getFullYear() === +ru[3] && d.getMonth() === month && d.getDate() === +ru[1]) {
+                return d.getTime();
+            }
+        }
+    }
+    const parsed = Date.parse(text);
+    return Number.isNaN(parsed) ? 0 : parsed;
+}
+function mailGiftExpired(m) {
+    // Подарок живёт в почте 3 дня с даты выхода, потом удаляется.
+    const releasedAt = mailDateAt(m.date);
+    return !!releasedAt && Date.now() >= releasedAt + MAIL_KEEP_MS;
+}
+function mailGiftDaysLeft(m) {
+    const releasedAt = mailDateAt(m.date);
+    if (!releasedAt) return 0;
+    const left = releasedAt + MAIL_KEEP_MS - Date.now();
+    return left > 0 ? Math.ceil(left / (24 * 60 * 60 * 1000)) : 0;
+}
+function mailGiftLeftText(m) {
+    const n = mailGiftDaysLeft(m);
+    if (!n) return "";
+    const mod10 = n % 10,
+        mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return "Остался 1 день";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "Осталось " + n + " дня";
+    return "Осталось " + n + " дней";
 }
 function mailVisibleItems() {
     const st = mailState();
-    return mailAllItems().filter((m) => !st.cleared.includes(m.id));
+    return mailAllItems().filter((m) => {
+        if (st.cleared.includes(m.id)) return false;
+        // Полученный подарок исчезает из почты сразу.
+        if (m.type === "gift" && st.claimed.includes(m.id)) return false;
+        if (m.type === "gift" && mailGiftExpired(m)) return false;
+        return true;
+    });
 }
 function mailUnreadCount() {
     const st = mailState();
@@ -85,8 +139,8 @@ function mailUnreadCount() {
 function markUpdateRead(v) {
     const id = "u:" + v;
     const st = mailState();
-    if (st.cleared.includes(id) || st.read.includes(id)) return;
-    st.read.push(id);
+    if (st.cleared.includes(id)) return;
+    if (!st.read.includes(id)) st.read.push(id);
     saveMailState();
     renderMailButton();
 }
@@ -151,6 +205,15 @@ function mailGiftCard(m) {
         d.className = "mc-date";
         d.textContent = m.date;
         top.appendChild(d);
+    }
+    if (!claimed) {
+        const left = mailGiftLeftText(m);
+        if (left) {
+            const l = document.createElement("span");
+            l.className = "mc-left";
+            l.textContent = left;
+            top.appendChild(l);
+        }
     }
     const t = document.createElement("div");
     t.className = "mc-title";
@@ -333,7 +396,7 @@ function claimGift(id) {
     const m = mailVisibleItems().find((x) => x.id === id && x.type === "gift");
     if (!m) return;
     if (typeof spinning !== "undefined" && spinning) {
-        mailFlash = "Дождитесь окончания вращения.";
+        mailFlash = "Дождитесь окончания розыгрыша.";
         mailFlashBad = true;
         renderMail();
         return;

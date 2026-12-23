@@ -86,7 +86,6 @@
 .confirm-detail img {
     width: 18px;
     height: 18px;
-    image-rendering: pixelated;
 }
 .confirm-actions {
     display: flex;

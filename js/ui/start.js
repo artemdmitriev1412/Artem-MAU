@@ -1,4 +1,4 @@
-/* Главное меню: панорама, выбор режима и доступ к читам. */
+/* Главное меню: панорама, выбор режима и доступ к безлимиту. */
 
 const MODE_NAMES = { creative: "Творческий", hardcore: "Хардкор" };
 
@@ -69,7 +69,7 @@ function applyGameMode(m) {
 }
 function saveGameMode(m) {
     try {
-        localStorage.setItem(MODE_KEY, m);
+        gameStorage.setItem(MODE_KEY, m);
     } catch (e) {}
 }
 function startMenuOpen() {

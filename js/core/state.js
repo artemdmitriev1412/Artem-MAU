@@ -4,11 +4,11 @@
 let betK = -1;
 const SL = 27,
     ST = 64;
-/* --- размер стака как в Minecraft: 64 / 16 / 1 --- */
+/* --- размер стака предметов: 64 / 16 / 1 --- */
 const S16 = new Set(["pearl", "snowball"]),
     S1 = new Set(["wpick", "spick", "ipick", "dpick", "wsword", "ssword", "isword", "dsword"]),
     stk = (id) => (S1.has(id) ? 1 : S16.has(id) ? 16 : ST);
-/* --- ограничение: цель не может быть ценнее ставки больше чем в MAXR раз --- */
+/* --- ограничение: цель не может быть ценнее выбранного предмета больше чем в MAXR раз --- */
 const MAXR = 6;
 const MIG = {
         gravel: "sand",
@@ -128,7 +128,7 @@ const SAVE_BASE = "mcw2",
 let GAME_MODE = "";
 function storedGameMode() {
     try {
-        const m = localStorage.getItem(MODE_KEY);
+        const m = gameStorage.getItem(MODE_KEY);
         return GAME_MODES.includes(m) ? m : "";
     } catch (e) {
         return "";

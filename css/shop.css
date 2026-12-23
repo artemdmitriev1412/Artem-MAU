@@ -87,7 +87,6 @@
 .sic img {
     width: 76%;
     height: 76%;
-    image-rendering: pixelated;
 }
 .sname {
     flex: 1;
@@ -113,7 +112,6 @@
 .sname small img {
     width: 13px;
     height: 13px;
-    image-rendering: pixelated;
 }
 .sname small.buy {
     color: #ffb2a8;

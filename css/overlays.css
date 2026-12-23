@@ -127,7 +127,6 @@
     display: none;
     width: 58px;
     height: 58px;
-    image-rendering: pixelated;
     filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
     animation: goFloat 3.2s ease-in-out infinite;
 }
@@ -457,7 +456,6 @@
     width: 40px;
     height: 40px;
     padding: 4px;
-    image-rendering: pixelated;
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.4);
     border: 1px solid var(--line-2);

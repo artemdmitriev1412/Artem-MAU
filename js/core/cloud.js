@@ -86,7 +86,7 @@ async function cloudLoadWorld(mode) {
 }
 if (typeof claude === "undefined" || !claude) {
     try {
-        EV = JSON.parse(localStorage.getItem("mcw_ev") || "[]");
+        EV = JSON.parse(gameStorage.getItem("mcw_ev") || "[]");
     } catch (e) {}
 }
 (async () => {

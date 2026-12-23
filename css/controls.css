@@ -89,7 +89,6 @@
 .up .uic {
     width: 20px;
     height: 20px;
-    image-rendering: pixelated;
     pointer-events: none;
 }
 .up-for {
@@ -184,7 +183,6 @@ button.slot:disabled {
 .ic {
     width: 76%;
     height: 76%;
-    image-rendering: pixelated;
     pointer-events: none;
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
 }

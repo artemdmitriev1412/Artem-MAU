@@ -173,7 +173,6 @@
     flex: none;
     width: 20px;
     height: 20px;
-    image-rendering: pixelated;
 }
 .frr .fq {
     margin-left: auto;

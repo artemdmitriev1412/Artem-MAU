@@ -4,14 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>McUpgrade</title>
-        <meta name="description" content="Бесплатная браузерная игра McUpgrade: кликер ресурсов, колесо фортуны со ставками, крафт предметов на верстаке, переплавка в печи и прокачка сундука.">
-        <meta name="keywords" content="McUpgrade, майнкрафт кликер, браузерная игра, крафт, колесо фортуны, апгрейдер, кликер онлайн">
+        <meta name="description" content="Бесплатная браузерная игра McUpgrade: кликер ресурсов, розыгрыш предметов на колесе, крафт предметов на верстаке, переплавка в печи и прокачка сундука.">
+        <meta name="keywords" content="McUpgrade, кликер, браузерная игра, крафт, розыгрыш предметов, апгрейдер, кликер онлайн">
         <link rel="canonical" href="https://mcupgrade.alphch.dev">
 
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://mcupgrade.alphch.dev">
         <meta property="og:title" content="McUpgrade">
-        <meta property="og:description" content="Добывай ресурсы в кликере, крути колесо фортуны, крафти редкие предметы на верстаке и прокачивай свой сундук прямо в браузере!">
+        <meta property="og:description" content="Добывай ресурсы в кликере, участвуй в розыгрыше предметов на колесе, крафти редкие предметы на верстаке и прокачивай свой сундук прямо в браузере!">
         <meta property="og:image" content="https://mcupgrade.alphch.dev/icon-512.png">
         <meta property="og:site_name" content="McUpgrade">
         
@@ -82,7 +82,7 @@
                         <span class="mode-ic"><img src="assets/img/items/em.png" alt="" /></span>
                         <span class="mode-copy">
                             <b>Творческий</b>
-                            <small>Читы доступны</small>
+                            <small>Безлимит доступен</small>
                         </span>
                         <span class="mode-check" aria-hidden="true">✓</span>
                     </button>
@@ -90,7 +90,7 @@
                         <span class="mode-ic"><img src="assets/img/items/dsword.png" alt="" /></span>
                         <span class="mode-copy">
                             <b>Хардкор</b>
-                            <small>Без читов</small>
+                            <small>Безлимит недоступен</small>
                         </span>
                         <span class="mode-check" aria-hidden="true">✓</span>
                     </button>
@@ -129,7 +129,7 @@
                     <div id="rwheel">
                         <div class="stage">
                             <div class="sb">
-                                Ставка<button class="slot big" id="bet" aria-label="Слот ставки"></button>
+                                Предмет<button class="slot big" id="bet" aria-label="Слот предмета"></button>
                             </div>
                             <div class="ww">
                                 <div class="ptr"></div>
@@ -140,7 +140,7 @@
                             </div>
                         </div>
                         <div class="info" id="info"></div>
-                        <button class="btn" id="go" disabled>Крутить!</button>
+                        <button class="btn" id="go" disabled>Испытать!</button>
                         <div class="autobar" id="autobar" hidden>
                             <i class="auto-dot" aria-hidden="true"></i>
                             <span id="autotxt">Автокликер включён</span>
@@ -261,10 +261,10 @@
                             <b>Автокликер</b>
                             <span class="ofr-tag">навсегда</span>
                         </div>
-                        <p class="ofr-desc">Сам нажимает «Крутить!» с твоей ставкой.</p>
+                        <p class="ofr-desc">Сам нажимает «Испытать!» с выбранным предметом.</p>
                         <ul class="ofr-list">
                             <li>Работает, пока открыта игра</li>
-                            <li>Ставку и цель выбираешь сам</li>
+                            <li>Предмет и цель выбираешь сам</li>
                             <li>Можно поставить на паузу</li>
                             <li>Остаётся после перезагрузки</li>
                         </ul>
@@ -279,7 +279,7 @@
                     </div>
                 </div>
                 <div id="pg10" class="adm-page" hidden>
-                    <h2>Читы</h2>
+                    <h2>Безлимит</h2>
                     <p class="adm-status">Монеты: <b id="admCoins">0</b> · Инвентарь: <b id="admSlots">0 / 27</b> · Сундук: <b id="admChest">0 / 10</b></p>
                     <div class="adm-two">
                         <section class="sec">
@@ -338,7 +338,7 @@
                     <span>Режим: <b id="mnuModeTxt">—</b></span>
                     <button class="mnu-mode-switch" id="mnuModeSwitch" type="button">Сменить</button>
                 </div>
-                <button class="tab on" id="t1">Фортуна</button>
+                <button class="tab on" id="t1">Колесо</button>
                 <button class="tab" id="t4">Магазин</button>
                 <button class="tab" id="t10">Акции</button>
                 <div class="mnu-line"></div>
@@ -346,9 +346,8 @@
                 <button class="tab" id="t7">Печь<img class="uic" data-item="furnace" alt="" aria-hidden="true" /></button>
                 <button class="tab" id="t3">Сундук</button>
                 <div class="mnu-line" id="mnuadmline" hidden></div>
-                <button class="tab" id="t9" hidden>Читы<img class="uic" data-item="bedrock" alt="" aria-hidden="true" /></button>
+                <button class="tab" id="t9" hidden>Безлимит<img class="uic" data-item="bedrock" alt="" aria-hidden="true" /></button>
                 <button class="btn sm" id="mcx">Закрыть</button>
-                <p class="mnu-disclaimer" role="note">Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</p>
             </div>
         </div>
         <div class="ov" id="ov">
@@ -483,33 +482,7 @@
             <span class="app-upd-txt">Доступно обновление <b id="appUpdV"></b></span>
             <button class="btn sm" type="button" id="appUpdBtn">Обновить!</button>
         </div>
-        <script src="js/core/utils.js"></script>
-        <script src="js/data/items.js"></script>
-        <script src="js/core/state.js"></script>
-        <script src="js/core/achievements.js"></script>
-        <script src="js/core/save.js"></script>
-        <script src="js/core/sound.js"></script>
-        <script src="js/features/confirm.js"></script>
-        <script src="js/features/events.js"></script>
-        <script src="js/core/cloud.js"></script>
-        <script src="js/features/wheel.js"></script>
-        <script src="js/features/clicker.js"></script>
-        <script src="js/features/craft.js"></script>
-        <script src="js/features/furnace.js"></script>
-        <script src="js/features/chest.js"></script>
-        <script src="js/features/economy.js"></script>
-        <script src="js/features/offers.js"></script>
-        <script src="js/data/updates.js"></script>
-        <script src="js/data/gifts.js"></script>
-        <script src="js/features/updates.js"></script>
-        <script src="js/features/mail.js"></script>
-        <script src="js/features/settings.js"></script>
-        <script src="js/core/version-check.js"></script>
-        <script src="js/ui/menu.js"></script>
-        <script src="js/ui/icons.js"></script>
-        <script src="js/ui/start.js"></script>
-        <script src="js/admin/admin.js"></script>
-        <script src="js/main.js"></script>
-        <script src="js/effects/tap.js"></script>
+        <script src="js/core/storage.js"></script>
+        <script src="js/core/boot.js"></script>
     </body>
 </html>

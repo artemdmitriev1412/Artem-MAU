@@ -2,7 +2,7 @@
 
 function parseSave(key) {
     try {
-        const v = JSON.parse(localStorage.getItem(key) || "null");
+        const v = JSON.parse(gameStorage.getItem(key) || "null");
         return v && typeof v === "object" ? v : null;
     } catch (e) {
         return null;
@@ -21,8 +21,8 @@ function legacySave() {
 }
 function clearLegacySave() {
     try {
-        localStorage.removeItem(SAVE_BASE);
-        localStorage.removeItem(SLOT_KEY);
+        gameStorage.removeItem(SAVE_BASE);
+        gameStorage.removeItem(SLOT_KEY);
     } catch (e) {}
 }
 /* Старое общее сохранение переносим только при первом запуске
@@ -34,7 +34,7 @@ function readWorldSave(mode, allowLegacy) {
     if (!old) return null;
     if (mode) {
         try {
-            localStorage.setItem(modeSaveKey(mode), JSON.stringify(old));
+            gameStorage.setItem(modeSaveKey(mode), JSON.stringify(old));
             clearLegacySave();
         } catch (e) {}
     }
@@ -114,7 +114,7 @@ function loadStore() {
     applySave(readWorldSave(storedGameMode(), true));
     if (!CATALOG_ONLY) {
         try {
-            localStorage.removeItem(SLOT_KEY);
+            gameStorage.removeItem(SLOT_KEY);
         } catch (e) {}
     }
 }
@@ -140,7 +140,7 @@ function saveSnapshot(d) {
 function saveWorldFor(mode, d) {
     if (CATALOG_ONLY || suppressSave) return;
     try {
-        localStorage.setItem(modeSaveKey(mode), JSON.stringify(saveSnapshot(d)));
+        gameStorage.setItem(modeSaveKey(mode), JSON.stringify(saveSnapshot(d)));
     } catch (e) {
         storeOk = false;
     }

@@ -9,7 +9,7 @@ function showUpd(force) {
     if (!u) return;
     let seen = null;
     try {
-        seen = localStorage.getItem("mcw_upd");
+        seen = gameStorage.getItem("mcw_upd");
     } catch (e) {}
     if (!force && seen === updSeenKey()) return;
     $("uv").textContent = "ОБНОВЛЕНИЕ " + u.v;
@@ -44,7 +44,7 @@ function showUpd(force) {
 function hideUpd() {
     $("upd").classList.remove("on");
     try {
-        localStorage.setItem("mcw_upd", updSeenKey());
+        gameStorage.setItem("mcw_upd", updSeenKey());
     } catch (e) {}
     if (typeof markUpdateRead === "function") markUpdateRead(UPDATES[0].v);
     window.dispatchEvent(new CustomEvent("mcw:update-seen"));

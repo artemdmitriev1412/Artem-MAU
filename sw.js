@@ -1,6 +1,6 @@
 // Service Worker: офлайн-оболочка приложения.
-const VERSION = "1.0.0";
-const REVISION = "10";
+const VERSION = "1.1.0";
+const REVISION = "6";
 const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
 const RUNTIME_CACHE = `mcw-runtime-${VERSION}-${REVISION}`;
 const NETWORK_TIMEOUT = 4000;
@@ -33,6 +33,8 @@ const SHELL = [
   "./css/effects.css",
   "./css/theme-light.css",
   "./js/effects/touch.js",
+  "./js/core/storage.js",
+  "./js/core/boot.js",
   "./js/core/utils.js",
   "./js/data/items.js",
   "./js/core/state.js",

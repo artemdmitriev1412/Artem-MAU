@@ -79,7 +79,7 @@ $("autopause").onclick = () => {
     snd(autoPaused ? 330 : 560, 0.06, "square");
     render();
 };
-/* автокликер просто жмёт «Крутить!» с выбранными ставкой и целью */
+/* автокликер просто жмёт «Испытать!» с выбранным предметом и целью */
 function autoRun() {
     if (CATALOG_ONLY || !autoOwned || autoPaused || spinning) return;
     if (!bet || !tgt || !by(bet) || !by(tgt) || !ok(tgt)) return;

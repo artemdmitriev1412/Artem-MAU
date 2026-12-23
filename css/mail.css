@@ -279,6 +279,19 @@
     font-size: 11px;
     color: var(--muted-2);
 }
+.mc-left {
+    margin-left: auto;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--gold);
+    background: rgba(242, 201, 107, 0.12);
+    border: 1px solid rgba(242, 201, 107, 0.28);
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
 .mc-title {
     margin: 8px 0 0;
     font-size: 15.5px;
@@ -313,7 +326,6 @@
     width: 24px;
     height: 24px;
     display: block;
-    image-rendering: pixelated;
 }
 .mc-reward b {
     font-weight: 700;

@@ -12,7 +12,7 @@ let versionCheckBusy = false;
 
 function seenAppVersion() {
     try {
-        const raw = localStorage.getItem("mcw_upd") || "";
+        const raw = gameStorage.getItem("mcw_upd") || "";
         return raw.split("|")[0];
     } catch (e) {
         return "";
@@ -46,6 +46,9 @@ function versionEndpoints() {
         host === "127.0.0.1" ||
         host === "[::1]" ||
         host.endsWith(".local") ||
+        /^10\./.test(host) ||
+        /^192\.168\./.test(host) ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
         location.protocol === "file:";
     return isLocal ? [sameOrigin] : [APP_VERSION_RAW, sameOrigin];
 }
@@ -253,7 +256,7 @@ async function resetAppCache() {
     const updated = await prepareServiceWorkerUpdate(8000);
 
     if (!updated) {
-        // Удаляем только Cache Storage. localStorage (прогресс игры) не трогаем.
+        // Удаляем только Cache Storage. Локальное хранилище (прогресс игры) не трогаем.
         try {
             if (typeof caches !== "undefined" && caches.keys) {
                 const keys = await caches.keys();
@@ -272,9 +275,9 @@ async function resetAppCache() {
 }
 
 function startVersionChecks() {
-    window.addEventListener("load", () => {
-        setTimeout(() => checkAppUpdate(), 1500);
-    });
+    const startCheck = () => setTimeout(() => checkAppUpdate(), 1500);
+    if (document.readyState === "complete") startCheck();
+    else window.addEventListener("load", startCheck, { once: true });
     window.addEventListener("online", () => checkAppUpdate({ force: true }));
     window.addEventListener("mcw:update-seen", () => {
         if (pendingAppVersion) renderAppUpdate();
