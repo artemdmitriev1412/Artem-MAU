@@ -11,12 +11,6 @@ function admMsg(t, bad) {
 }
 
 function admRefresh() {
-    const coinsEl = $("admCoins");
-    if (coinsEl) coinsEl.textContent = coinInf ? "∞" : money(coins);
-    const slotsEl = $("admSlots");
-    if (slotsEl) slotsEl.textContent = slotsOf(inv) + " / " + SL;
-    const chestEl = $("admChest");
-    if (chestEl) chestEl.textContent = slotsOf(chest) + " / " + chestSL;
     const inf = $("admCoinInf");
     if (inf) {
         inf.textContent = coinInf ? "∞ включены" : "∞ монеты";
