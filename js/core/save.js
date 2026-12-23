@@ -100,7 +100,6 @@ function applySave(s) {
         if (typeof s.cd === "string") clkDay = s.cd;
         if (s.cu != null && isFinite(+s.cu)) clkUsed = Math.max(0, Math.floor(+s.cu));
         if (s.cl != null && isFinite(+s.cl)) clkLuck = Math.max(0, Math.min(100, Math.floor(+s.cl)));
-        clkInf = !!s.ci;
         if (typeof s.ff === "string") fFuel = s.ff;
         if (s.heat != null && isFinite(+s.heat)) fHeat = Math.max(0, Math.floor(+s.heat));
         else if (s.fb != null && isFinite(+s.fb)) fHeat = Math.max(0, Math.floor(+s.fb));
@@ -135,7 +134,7 @@ function loadWorldForMode(mode) {
     }
 }
 function saveSnapshot(d) {
-    return { inv: d || inv, bet, tgt, got, chest, csl: chestSL, coins, cinf: coinInf ? 1 : 0, auto: autoOwned ? 1 : 0, ap: autoPaused ? 1 : 0, ff: fFuel, heat: fHeat, cd: clkDay, cu: clkUsed, cl: clkLuck, ci: clkInf ? 1 : 0, rm: rMode, tb: tab, ts: Date.now() };
+    return { inv: d || inv, bet, tgt, got, chest, csl: chestSL, coins, cinf: coinInf ? 1 : 0, auto: autoOwned ? 1 : 0, ap: autoPaused ? 1 : 0, ff: fFuel, heat: fHeat, cd: clkDay, cu: clkUsed, cl: clkLuck, rm: rMode, tb: tab, ts: Date.now() };
 }
 function saveWorldFor(mode, d) {
     if (CATALOG_ONLY || suppressSave) return;

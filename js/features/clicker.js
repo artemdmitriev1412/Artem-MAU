@@ -1,6 +1,6 @@
 /* Кликер: генератор предметов и таблица шансов. */
 
-/* ===== Кликер: генератор случайных предметов (10 в день) ===== */
+/* ===== Кликер: генератор случайных предметов (10 в день, в творческом режиме — без ограничений) ===== */
 const clkPrice = (id) => {
     const it = by(id);
     return it && it.sv != null ? it.sv : it.v;
@@ -149,12 +149,13 @@ function renderClick() {
     const chip = $("clkleft"),
         go = $("clkgo");
     if (!chip || !go) return;
-    const left = clkInf ? CLICKS_MAX : Math.max(0, CLICKS_MAX - clkUsed);
+    const inf = clicksInfinite();
+    const left = inf ? CLICKS_MAX : Math.max(0, CLICKS_MAX - clkUsed);
     const full = clkFull();
-    chip.textContent = clkInf ? "∞" : left + " / " + CLICKS_MAX;
-    chip.classList.toggle("off", !clkInf && left < 1);
-    chip.classList.toggle("inf", clkInf);
-    go.disabled = clkBusy || full || (!clkInf && left < 1);
+    chip.textContent = inf ? "∞" : left + " / " + CLICKS_MAX;
+    chip.classList.toggle("off", !inf && left < 1);
+    chip.classList.toggle("inf", inf);
+    go.disabled = clkBusy || full || (!inf && left < 1);
     const bw = $("mrWheel"),
         bc = $("mrClick");
     if (bw && bc) bw.disabled = bc.disabled = clkBusy;
@@ -170,12 +171,16 @@ function renderClick() {
     if (full) {
         txt.className = "clk-msg";
         txt.textContent = NO_ROOM;
-    } else if (!clkInf && left < 1 && !clkNote) {
+    } else if (!inf && left < 1 && !clkNote) {
         txt.className = "clk-msg bad";
         txt.textContent = "Клики на сегодня закончились. Приходи завтра.";
     } else {
         txt.className = "clk-msg " + clkMood;
-        txt.textContent = clkNote || "10 кликов в день. Жми — предмет упадёт в инвентарь.";
+        txt.textContent =
+            clkNote ||
+            (inf
+                ? "Бесконечные клики. Жми — предмет упадёт в инвентарь."
+                : "10 кликов в день. Жми — предмет упадёт в инвентарь.");
     }
 }
 $("mrWheel").onclick = () => {
@@ -202,11 +207,12 @@ $("clkgo").addEventListener(
 );
 $("clkgo").onclick = () => {
     if (clkBusy) return;
+    const inf = clicksInfinite();
     if (clkDay !== dayKey()) {
         clkDay = dayKey();
         clkUsed = 0;
     }
-    if (!clkInf && CLICKS_MAX - clkUsed < 1) {
+    if (!inf && CLICKS_MAX - clkUsed < 1) {
         clkNote = "";
         clkMood = "bad";
         render();
@@ -261,7 +267,7 @@ $("clkgo").onclick = () => {
         box.classList.remove("roll", "secret-roll");
         inv[it.id] = (inv[it.id] || 0) + 1;
         markGot(it.id);
-        if (!clkInf) clkUsed = Math.min(CLICKS_MAX, clkUsed + 1);
+        if (!inf) clkUsed = Math.min(CLICKS_MAX, clkUsed + 1);
         clkLast = it.id;
         clkBusy = false;
         showClk(it.id);
@@ -269,7 +275,7 @@ $("clkgo").onclick = () => {
         setTimeout(() => $("clkic").classList.remove("in"), 700);
         box.classList.add("hit");
         setTimeout(() => box.classList.remove("hit"), 620);
-        const tail = !clkInf && clkUsed >= CLICKS_MAX ? "Клики на сегодня закончились." : "+1 в инвентарь.";
+        const tail = !inf && clkUsed >= CLICKS_MAX ? "Клики на сегодня закончились." : "+1 в инвентарь.";
         if (secret) {
             clkNote = "Секретная находка: " + it.n + "! " + tail;
             clkMood = "secret";

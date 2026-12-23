@@ -105,7 +105,6 @@ let got = {},
     clkNote = "",
     clkMood = "",
     clkLuck = 0,
-    clkInf = false,
     ac,
     note = "";
 const CLICKS_MAX = 10;
@@ -136,6 +135,9 @@ function storedGameMode() {
 }
 function currentGameMode() {
     return GAME_MODES.includes(GAME_MODE) ? GAME_MODE : storedGameMode();
+}
+function clicksInfinite() {
+    return currentGameMode() === "creative";
 }
 function modeSaveKey(mode) {
     return SAVE_BASE + (GAME_MODES.includes(mode) ? "_" + mode : "");
@@ -173,7 +175,6 @@ function resetGameState() {
     clkNote = "";
     clkMood = "";
     clkLuck = 0;
-    clkInf = false;
     note = "";
     grid = Array(9).fill(null);
     held = null;
