@@ -1,6 +1,6 @@
 // Service Worker: офлайн-оболочка приложения.
 const VERSION = "1.1.0";
-const REVISION = "11";
+const REVISION = "12";
 const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
 
 // Всё, что нужно для запуска игры без сети.
@@ -39,6 +39,7 @@ const SHELL = [
   "./js/core/achievements.js",
   "./js/core/save.js",
   "./js/core/sound.js",
+  "./js/core/pause.js",
   "./js/features/confirm.js",
   "./js/features/events.js",
   "./js/core/cloud.js",

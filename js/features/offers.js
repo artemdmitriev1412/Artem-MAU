@@ -81,7 +81,7 @@ $("autopause").onclick = () => {
 };
 /* автокликер просто жмёт «Испытать!» с выбранным предметом и целью */
 function autoRun() {
-    if (CATALOG_ONLY || !autoOwned || autoPaused || spinning) return;
+    if (CATALOG_ONLY || gamePaused || !autoOwned || autoPaused || spinning) return;
     if (!bet || !tgt || !by(bet) || !by(tgt) || !ok(tgt)) return;
     if (!((inv[bet] || 0) > 0) || room(tgt) < 1) return;
     if ($("upd").classList.contains("on") || $("gob").classList.contains("on")) return;

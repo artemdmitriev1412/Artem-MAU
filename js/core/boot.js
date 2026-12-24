@@ -9,6 +9,7 @@ const GAME_SCRIPTS = [
     "js/core/achievements.js",
     "js/core/save.js",
     "js/core/sound.js",
+    "js/core/pause.js",
     "js/features/confirm.js",
     "js/features/events.js",
     "js/core/cloud.js",

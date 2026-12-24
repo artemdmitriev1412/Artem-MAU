@@ -1,5 +1,48 @@
 /* Окна, подсказки и всплывающее уведомление о новом предмете. */
 
+/* ---------- пауза игры ---------- */
+.pause-ov {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(4, 6, 8, 0.62);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    color: #eef3f8;
+    text-align: center;
+}
+.pause-ov[hidden] {
+    display: none;
+}
+.pause-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 30px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(27, 34, 43, 0.97), rgba(13, 17, 22, 0.98));
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 70px -24px #000;
+}
+.pause-card b {
+    color: #eef3f8;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+}
+.pause-card span {
+    color: #9aa7b6;
+    font-size: 13px;
+}
+html.game-paused *,
+html.game-paused *::before,
+html.game-paused *::after {
+    animation-play-state: paused !important;
+}
+
 /* ---------- окна ---------- */
 .ov {
     position: fixed;
