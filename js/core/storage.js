@@ -1,6 +1,6 @@
 /* Единое хранилище данных: localStorage на обычном сайте и Yandex Games SDK на платформе. */
 
-const YANDEX_SDK_URL = "https://sdk.games.s3.yandex.net/sdk.js";
+const YANDEX_SDK_URL = "/sdk.js";
 const YANDEX_STORAGE_FLUSH_MS = 3500; // лимит setData — 100 запросов за 5 минут
 const YANDEX_SDK_TIMEOUT_MS = 5000;
 
