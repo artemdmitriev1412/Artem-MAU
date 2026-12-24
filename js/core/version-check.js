@@ -1,7 +1,5 @@
-/* Проверка актуальной версии приложения и плашка «Доступно обновление». */
+/* Проверка актуальной версии приложения по version.json и плашка «Доступно обновление». */
 
-const APP_VERSION_RAW =
-    "https://raw.githubusercontent.com/artemdmitriev1412/Artem-MAU/main/version.json";
 const APP_VERSION_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const APP_VERSION_CHECK_MS = 5 * 60 * 1000;
 const APP_VERSION_TIMEOUT_MS = 4000;
@@ -36,21 +34,8 @@ function appVersionNewer(remote, local) {
     return false;
 }
 
-// Локально (и в предпросмотре) берём version.json с того же адреса,
-// в продакшене — сначала с GitHub, затем с самого сайта.
-function versionEndpoints() {
-    const sameOrigin = new URL("version.json", location.href).toString();
-    const host = location.hostname;
-    const isLocal =
-        host === "localhost" ||
-        host === "127.0.0.1" ||
-        host === "[::1]" ||
-        host.endsWith(".local") ||
-        /^10\./.test(host) ||
-        /^192\.168\./.test(host) ||
-        /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
-        location.protocol === "file:";
-    return isLocal ? [sameOrigin] : [APP_VERSION_RAW, sameOrigin];
+function appVersionUrl() {
+    return new URL("version.json", location.href).toString();
 }
 
 async function readRemoteVersion(cacheMode) {
@@ -58,22 +43,16 @@ async function readRemoteVersion(cacheMode) {
     const timer = setTimeout(() => ctrl.abort(), APP_VERSION_TIMEOUT_MS);
 
     try {
-        for (const url of versionEndpoints()) {
-            try {
-                const res = await fetch(url, {
-                    cache: cacheMode || "no-cache",
-                    signal: ctrl.signal,
-                });
-                if (!res.ok) continue;
+        const res = await fetch(appVersionUrl(), {
+            cache: cacheMode || "no-cache",
+            signal: ctrl.signal,
+        });
+        if (!res.ok) return "";
 
-                const data = await res.json();
-                const latest = data && data.latest != null ? String(data.latest) : "";
-                if (APP_VERSION_RE.test(latest)) return latest;
-            } catch (e) {
-                // Пробуем следующий источник; при таймауте смысла нет.
-                if (ctrl.signal.aborted) return "";
-            }
-        }
+        const data = await res.json();
+        const latest = data && data.latest != null ? String(data.latest) : "";
+        return APP_VERSION_RE.test(latest) ? latest : "";
+    } catch (e) {
         return "";
     } finally {
         clearTimeout(timer);

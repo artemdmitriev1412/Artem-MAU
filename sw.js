@@ -1,9 +1,7 @@
 // Service Worker: офлайн-оболочка приложения.
 const VERSION = "1.1.0";
-const REVISION = "9";
+const REVISION = "10";
 const SHELL_CACHE = `mcw-shell-${VERSION}-${REVISION}`;
-const RUNTIME_CACHE = `mcw-runtime-${VERSION}-${REVISION}`;
-const NETWORK_TIMEOUT = 4000;
 
 // Всё, что нужно для запуска игры без сети.
 const SHELL = [
@@ -159,7 +157,7 @@ self.addEventListener("activate", (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((key) => key !== SHELL_CACHE && key !== RUNTIME_CACHE)
+          .filter((key) => key !== SHELL_CACHE)
           .map((key) => caches.delete(key))
       );
       await self.clients.claim();
@@ -186,16 +184,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  const isRemoteFeed =
-    url.hostname === "raw.githubusercontent.com" ||
-    url.hostname === "cdn.jsdelivr.net" ||
-    url.hostname.endsWith(".githubusercontent.com");
-
-  if (isRemoteFeed) {
-    event.respondWith(networkFirst(req, RUNTIME_CACHE, null, true));
-    return;
-  }
-
   // Оболочка приложения отдаётся из кэша: установленная версия не меняется,
   // пока пользователь сам не нажмёт «Обновить».
   if (url.origin === self.location.origin) {
@@ -204,30 +192,6 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(req, SHELL_CACHE));
   }
 });
-
-async function networkFirst(req, cacheName, fallbackUrl, ignoreSearch = false) {
-  const cache = await caches.open(cacheName);
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), NETWORK_TIMEOUT);
-
-  try {
-    const res = await fetch(req, { signal: ctrl.signal });
-    if (res && res.ok) await cache.put(req, res.clone());
-    return res;
-  } catch (e) {
-    const cached = await cache.match(req, { ignoreSearch });
-    if (cached) return cached;
-
-    if (fallbackUrl) {
-      const shell = await caches.match(fallbackUrl);
-      if (shell) return shell;
-    }
-
-    return Response.error();
-  } finally {
-    clearTimeout(timer);
-  }
-}
 
 async function cacheFirst(req, cacheName, fallbackUrl, ignoreSearch = false) {
   const cache = await caches.open(cacheName);
